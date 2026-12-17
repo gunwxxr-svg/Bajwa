@@ -64,6 +64,21 @@ def load_studio_settings() -> dict:
     }
 
 
+class _NoCrossHostAuthRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new_req is not None:
+            old_host = urllib.request.urlparse(req.full_url).netloc
+            new_host = urllib.request.urlparse(new_req.full_url).netloc
+            if old_host != new_host:
+                new_req.headers.pop('Authorization', None)
+                new_req.unredirected_hdrs.pop('Authorization', None)
+        return new_req
+
+
+_OPENER = urllib.request.build_opener(_NoCrossHostAuthRedirect())
+
+
 def gh_api(repo: str, token: str, endpoint: str, method: str = 'GET', data: dict | None = None, raw: bool = False):
     url = endpoint if endpoint.startswith('https://') else f'https://api.github.com/repos/{repo}{endpoint}'
     headers = {
@@ -76,18 +91,23 @@ def gh_api(repo: str, token: str, endpoint: str, method: str = 'GET', data: dict
         headers['Content-Type'] = 'application/json'
         body = json.dumps(data).encode('utf-8')
     req = urllib.request.Request(url, data=body, method=method, headers=headers)
-    with urllib.request.urlopen(req, timeout=45) as resp:
+    with _OPENER.open(req, timeout=45) as resp:
         payload = resp.read()
         return payload if raw else (json.loads(payload.decode('utf-8')) if payload else {})
 
 
 def check_reel_folder(folder: Path) -> list[str]:
-    """Fast static pre-flight check catching common 3D, script, voice, and CI pitfalls."""
+    """Fast static pre-flight check catching common 3D, script, audio, and CI pitfalls."""
     errs: list[str] = []
     if not folder.is_dir():
         return [f'Missing directory: {folder}']
 
-    for req_file in ('reel.json', 'script.json', 'script.txt', 'stage.ts', 'takes.ts', 'set.tsx', 'look.ts', 'solids.ts'):
+    req_files = (
+        'reel.json', 'script.json', 'script.txt',
+        'stage.ts', 'takes.ts', 'set.tsx', 'look.ts', 'solids.ts',
+        'music.py', 'sfx.py',
+    )
+    for req_file in req_files:
         if not (folder / req_file).is_file():
             errs.append(f'Missing required file: {req_file}')
 
@@ -152,99 +172,162 @@ def _collect_files(folder: Path, prefix: str) -> list[tuple[str, bytes]]:
 
 
 def publish_folders(folders: list[Path], repo: str, token: str, branch: str = 'main') -> list[dict]:
-    """Commit and push one reel folder per atomic GitHub commit via REST Git Data API."""
+    """Commit folder(s) cleanly and trigger one parallel CI run per folder without webhook races."""
     if not repo or not token:
         raise RuntimeError('Missing github_repo or github_token in .hardeep-studio.json')
+
+    resolved = [f.resolve() for f in folders]
+    for folder in resolved:
+        errs = check_reel_folder(folder)
+        if errs:
+            raise RuntimeError(f'Pre-flight failed for {folder.name}:\n  - ' + '\n  - '.join(errs))
+
     ref = gh_api(repo, token, f'/git/ref/heads/{branch}')
     head_sha = ref['object']['sha']
     head_commit = gh_api(repo, token, f'/git/commits/{head_sha}')
     tree_sha = head_commit['tree']['sha']
 
-    published: list[dict] = []
-    for folder in folders:
-        folder = folder.resolve()
-        errs = check_reel_folder(folder)
-        if errs:
-            raise RuntimeError(f'Pre-flight failed for {folder.name}:\n  - ' + '\n  - '.join(errs))
-
+    all_entries = []
+    file_counts = {}
+    for folder in resolved:
         slug = folder.name
         files = _collect_files(folder, f'reels/{slug}')
         if not files:
             raise RuntimeError(f'No uploadable files found in {folder}')
-
-        tree_entries = []
+        file_counts[slug] = len(files)
         for git_path, content in files:
             blob = gh_api(repo, token, '/git/blobs', method='POST', data={
                 'content': base64.b64encode(content).decode('ascii'),
                 'encoding': 'base64',
             })
-            tree_entries.append({
+            all_entries.append({
                 'path': git_path,
                 'mode': '100644',
                 'type': 'blob',
                 'sha': blob['sha'],
             })
 
-        new_tree = gh_api(repo, token, '/git/trees', method='POST', data={
-            'base_tree': tree_sha,
-            'tree': tree_entries,
-        })
-        new_commit = gh_api(repo, token, '/git/commits', method='POST', data={
-            'message': f'feat(reel): render {slug}',
-            'tree': new_tree['sha'],
-            'parents': [head_sha],
-        })
-        gh_api(repo, token, f'/git/refs/heads/{branch}', method='PATCH', data={'sha': new_commit['sha']})
-        head_sha = new_commit['sha']
-        tree_sha = new_tree['sha']
+    new_tree = gh_api(repo, token, '/git/trees', method='POST', data={
+        'base_tree': tree_sha,
+        'tree': all_entries,
+    })
+    multi = len(resolved) > 1
+    slug_list = ', '.join(f.name for f in resolved)
+    commit_msg = f'feat(reels): render {slug_list}' + (' [skip ci]' if multi else '')
+    new_commit = gh_api(repo, token, '/git/commits', method='POST', data={
+        'message': commit_msg,
+        'tree': new_tree['sha'],
+        'parents': [head_sha],
+    })
+    gh_api(repo, token, f'/git/refs/heads/{branch}', method='PATCH', data={'sha': new_commit['sha']})
+    commit_sha = new_commit['sha']
 
+    if multi:
+        time.sleep(1.0)
+        for i, folder in enumerate(resolved):
+            if i > 0:
+                time.sleep(1.0)
+            gh_api(repo, token, '/actions/workflows/render.yml/dispatches', method='POST', data={
+                'ref': branch,
+                'inputs': {'target': f'reels/{folder.name}'},
+            })
+
+    published: list[dict] = []
+    for folder in resolved:
+        slug = folder.name
         published.append({
             'slug': slug,
-            'commit': head_sha,
-            'files': len(files),
+            'commit': commit_sha,
+            'target': f'reels/{slug}',
+            'trigger': 'workflow_dispatch' if multi else 'push',
+            'files': file_counts[slug],
             'mp4_url': f'https://github.com/{repo}/releases/download/reel-{slug}/{slug}.mp4',
             'sheet_url': f'https://github.com/{repo}/releases/download/reel-{slug}/{slug}.sheet.jpg',
         })
-        print(f'Published {slug} ({len(files)} files) -> commit {head_sha[:8]}', flush=True)
+        print(f"Published {slug} ({file_counts[slug]} files) -> commit {commit_sha[:8]} ({published[-1]['trigger']})", flush=True)
     return published
 
 
-def watch_and_fetch_sheets(repo: str, token: str, commits: list[str], out_root: Path, timeout_s: int = 1200) -> list[dict]:
-    """Poll CI workflow runs for target commits and extract lightweight x-supreme-sheets artifacts."""
-    deadline = time.monotonic() + timeout_s
-    pending = set(commits)
-    results: dict[str, dict] = {}
-    out_root.mkdir(parents=True, exist_ok=True)
+def _fetch_failed_job_tail(repo: str, token: str, run_id: int) -> list[str]:
+    lines_out: list[str] = []
+    try:
+        jobs = gh_api(repo, token, f'/actions/runs/{run_id}/jobs').get('jobs', [])
+        for j in jobs:
+            if j.get('conclusion') in ('failure', 'timed_out', 'cancelled'):
+                lines_out.append(f"=== FAILED JOB: {j.get('name')} ===")
+                try:
+                    raw_log = gh_api(repo, token, f"/actions/jobs/{j['id']}/logs", raw=True).decode('utf-8', errors='replace')
+                    lines_out.extend(raw_log.splitlines()[-35:])
+                except Exception as exc:
+                    lines_out.append(f'(could not fetch log: {exc})')
+    except Exception as exc:
+        lines_out.append(f'(could not list jobs: {exc})')
+    return lines_out
 
-    while pending and time.monotonic() < deadline:
-        runs = gh_api(repo, token, '/actions/runs?per_page=20').get('workflow_runs', [])
-        for r in runs:
-            sha = r.get('head_sha')
-            if sha not in pending:
-                continue
+
+def watch_and_fetch_sheets(
+    repo: str,
+    token: str,
+    commits: list[str],
+    out_root: Path,
+    expected_runs: int | None = None,
+    timeout_s: int = 1200,
+) -> list[dict]:
+    """Poll CI workflow runs for target commits and extract <1.5MB sheets or failure logs."""
+    deadline = time.monotonic() + timeout_s
+    target_set = set(commits)
+    min_runs = expected_runs if expected_runs is not None else len(target_set)
+    results: dict[int, dict] = {}
+    out_root.mkdir(parents=True, exist_ok=True)
+    seen_running: set[int] = set()
+
+    while time.monotonic() < deadline:
+        runs = gh_api(repo, token, '/actions/runs?per_page=25').get('workflow_runs', [])
+        matched = [r for r in runs if r.get('head_sha') in target_set]
+        for r in matched:
+            rid = int(r['id'])
             status = r.get('status')
             concl = r.get('conclusion')
-            print(f"Run #{r['id']} ({sha[:8]}): status={status} conclusion={concl}", flush=True)
-            if status == 'completed':
-                pending.discard(sha)
-                info = {'commit': sha, 'run_id': r['id'], 'html_url': r['html_url'], 'conclusion': concl, 'sheets': []}
-                if concl == 'success':
-                    arts = gh_api(repo, token, f"/actions/runs/{r['id']}/artifacts").get('artifacts', [])
-                    for a in arts:
-                        if str(a.get('name', '')).startswith('x-supreme-sheets-') and not a.get('expired'):
-                            zip_bytes = gh_api(repo, token, a['archive_download_url'], raw=True)
-                            dest = out_root / f"run_{r['id']}_{sha[:7]}"
-                            dest.mkdir(parents=True, exist_ok=True)
-                            with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
-                                zf.extractall(dest)
-                            info['sheets'] = [str(p) for p in sorted(dest.rglob('*.jpg'))]
-                results[sha] = info
-        if pending:
-            time.sleep(20)
+            if status != 'completed':
+                if rid not in seen_running:
+                    seen_running.add(rid)
+                    print(f"Run #{rid} ({r['head_sha'][:8]}): status={status}", flush=True)
+                continue
+            if rid in results:
+                continue
+            print(f"Run #{rid} ({r['head_sha'][:8]}): status={status} conclusion={concl}", flush=True)
+            info: dict = {
+                'run_id': rid,
+                'commit': r['head_sha'],
+                'event': r.get('event'),
+                'html_url': r['html_url'],
+                'conclusion': concl,
+                'sheets': [],
+            }
+            if concl == 'success':
+                arts = gh_api(repo, token, f'/actions/runs/{rid}/artifacts').get('artifacts', [])
+                for a in arts:
+                    if str(a.get('name', '')).startswith('x-supreme-sheets-') and not a.get('expired'):
+                        zip_bytes = gh_api(repo, token, a['archive_download_url'], raw=True)
+                        dest = out_root / f"run_{rid}_{r['head_sha'][:7]}"
+                        dest.mkdir(parents=True, exist_ok=True)
+                        with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
+                            zf.extractall(dest)
+                        info['sheets'].extend(str(p) for p in sorted(dest.rglob('*.jpg')))
+            else:
+                tail = _fetch_failed_job_tail(repo, token, rid)
+                info['error_tail'] = tail
+                if tail:
+                    print('\n'.join(tail), flush=True)
+            results[rid] = info
 
-    if pending:
-        raise TimeoutError(f'Timed out waiting for commits: {sorted(pending)}')
-    return [results[c] for c in commits if c in results]
+        if len(results) >= min_runs and len(matched) >= min_runs and all(int(r['id']) in results for r in matched[:min_runs]):
+            break
+        time.sleep(20)
+
+    if len(results) < min_runs:
+        raise TimeoutError(f'Timed out waiting for {min_runs} CI runs on commits {sorted(target_set)}; saw {len(results)} completed.')
+    return [results[k] for k in sorted(results)]
 
 
 def main() -> int:
@@ -258,6 +341,7 @@ def main() -> int:
     ap.add_argument('--publish', nargs='+', help='Publish one or more reel directories atomically to GitHub Cloud')
     ap.add_argument('--watch', action='store_true', help='With --publish, wait for CI runs and download <1.5MB sheets')
     ap.add_argument('--commits', nargs='+', help='Watch existing commit SHAs cleanly and download <1.5MB sheets')
+    ap.add_argument('--expected-runs', type=int, default=None)
     ap.add_argument('--sheets-dir', default='ci-sheets')
     args = ap.parse_args()
 
@@ -308,12 +392,18 @@ def main() -> int:
         pub = publish_folders([Path(d) for d in args.publish], st['github_repo'], st['github_token'], st['branch'])
         print(json.dumps(pub, indent=2))
         if args.watch:
-            res = watch_and_fetch_sheets(st['github_repo'], st['github_token'], [x['commit'] for x in pub], Path(args.sheets_dir))
+            res = watch_and_fetch_sheets(
+                st['github_repo'], st['github_token'], [x['commit'] for x in pub],
+                Path(args.sheets_dir), expected_runs=len(pub),
+            )
             print(json.dumps(res, indent=2))
         return 0
 
     if args.commits:
-        res = watch_and_fetch_sheets(st['github_repo'], st['github_token'], args.commits, Path(args.sheets_dir))
+        res = watch_and_fetch_sheets(
+            st['github_repo'], st['github_token'], args.commits,
+            Path(args.sheets_dir), expected_runs=args.expected_runs,
+        )
         print(json.dumps(res, indent=2))
         return 0
 

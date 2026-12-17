@@ -68,6 +68,11 @@ Both `reel.json` manifests MUST set:
 ```
 *(Use `"aspect": "16:9"` for YouTube Full Video or `"aspect": "9:16"` for Reels/Shorts. Setting `"shards": 10` per language runs **10 Hindi + 10 English = 20 GitHub Cloud runners simultaneously**, finishing BOTH videos in ~8–10 minutes instead of 90+ minutes!)*
 
+**Audio + Visual Full Quality Rule:** Never leave videos plain or silent! Always build:
+- Rich procedural 3D environment (`set.tsx` + custom scene file + custom `look.ts` daylight/cinematic lighting + `"look": "full"` ink/face light).
+- Custom beat-synced stereo **`music.py`** (ducked cleanly under narration with Act turn pause/sting fade).
+- Custom `data/<story>/keys.json` & word-synced **`sfx.py`** (cut swishes, footsteps, UI/prop impacts).
+
 ---
 
 ## 4. CLOUD PIPELINE & STRICT PITFALLS CHECKLIST (ZERO ERRORS)
