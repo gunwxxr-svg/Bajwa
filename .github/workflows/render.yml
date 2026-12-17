@@ -117,7 +117,7 @@ jobs:
             FILTERED=()
             for f in "${CHANGED[@]}"; do
               case "$f" in
-                *.mp4|*.sheet.jpg|*.png|*.jpg|*.md|*.wav|*.m4a|*.mp3) ;;
+                *.mp4|*.sheet.jpg|*.png|*.jpg|*.md|*.wav|*.m4a|*.mp3|*.gitkeep|*/.gitkeep) ;;
                 *) [ -e "$f" ] && FILTERED+=("$f") ;;
               esac
             done
