@@ -22,11 +22,11 @@ export function stage(f: number): Stage {
   const P: PersonP[] = [];
 
   const K: CarP[] = [
-    {p: [-13.5, 0, 9.45], ry: Math.PI, col: '#a8443a'},
-    {p: [13.5, 0, 9.45], ry: Math.PI, col: '#2f4f6a'},
-    carOn([[0, -14, 11.7], [400, 12, 11.7], [900, 32, 11.7]], f, '#d0532f', 0, '#2e3c62'),
-    carOn([[0, 26, 14.4], [450, 2, 14.4], [950, -24, 14.4]], f, '#2f6f73', Math.PI, '#5a3a2a'),
-    carOn([[0, -32, 11.7], [600, -4, 11.7], [1100, 20, 11.7]], f, '#c9a24a', 0, '#3a4a5a'),
+    {p: [-15.5, 0, 9.45], ry: Math.PI, col: '#a8443a'},
+    {p: [15.5, 0, 9.45], ry: Math.PI, col: '#2f4f6a'},
+    carOn([[0, 28, 14.4], [800, -2, 14.4], [1600, -32, 14.4]], f, '#2f6f73', Math.PI, '#5a3a2a'),
+    carOn([[0, 48, 14.4], [800, 18, 14.4], [1600, -12, 14.4]], f, '#d0532f', Math.PI, '#2e3c62'),
+    carOn([[0, 8, 14.4], [800, -22, 14.4], [1600, -52, 14.4]], f, '#c9a24a', Math.PI, '#3a4a5a'),
   ];
   const Mt: MeterP[] = [];
   const carts: CartP[] = [{p: [-5.8, 0, 5.5], ry: 0.25, fill: 0.85}];
@@ -37,7 +37,7 @@ export function stage(f: number): Stage {
     const wBack = W('hook', 'back');
     P.push({
       who: 'youngman',
-      p: [-0.25, 0, 6.75],
+      p: [-0.15, 0, 6.65],
       talk: true,
       gaze: 'cam',
       ...seq(lf, [
@@ -49,8 +49,8 @@ export function stage(f: number): Stage {
     });
     P.push({
       who: 'teen',
-      p: [-1.45, 0, 6.4],
-      gaze: lf < wBehind ? [-0.25, 1, 6.75] : [0.95, 1, 6.35],
+      p: [-1.15, 0, 6.25],
+      gaze: lf < wBehind ? [-0.15, 1, 6.65] : [0.95, 1, 6.3],
       ...seq(lf, [
         [0, 'cheer', 'fake'],
         [wBehind, 'talk', 'smirk'],
@@ -59,8 +59,8 @@ export function stage(f: number): Stage {
     });
     P.push({
       who: 'youngwoman',
-      p: [0.95, 0, 6.35],
-      gaze: lf < wBehind ? [-0.25, 1, 6.75] : [-1.45, 1, 6.4],
+      p: [0.95, 0, 6.3],
+      gaze: lf < wBehind ? [-0.15, 1, 6.65] : [-1.15, 1, 6.25],
       ...seq(lf, [
         [0, 'present', 'fake'],
         [wBehind, 'lookSide', 'smirk'],
@@ -69,10 +69,10 @@ export function stage(f: number): Stage {
     });
     P.push({
       who: 'gamer',
-      p: [3.2, 0, 6.3],
+      p: [2.1, 0, 6.15],
       act: 'phone',
       expr: 'smirk',
-      gaze: [3.2, 1, 5.3],
+      gaze: [2.1, 1, 5.2],
     });
   } else if (s.name === 'drama') {
     const wBest = W('drama', 'best');
@@ -80,7 +80,7 @@ export function stage(f: number): Stage {
     const wScore = W('drama', 'score');
     P.push({
       who: 'youngman',
-      p: [-0.25, 0, 6.75],
+      p: [-0.15, 0, 6.65],
       talk: true,
       gaze: 'cam',
       ...seq(lf, [
@@ -92,7 +92,7 @@ export function stage(f: number): Stage {
     });
     P.push({
       who: 'youngwoman',
-      p: [0.95, 0, 6.45],
+      p: [0.95, 0, 6.3],
       gaze: 'cam',
       ...seq(lf, [
         [0, 'idle', 'happy'],
@@ -103,8 +103,8 @@ export function stage(f: number): Stage {
     });
     P.push({
       who: 'gamer',
-      p: [2.15, 0, 6.55],
-      gaze: lf < wMuch ? [2.15, 1, 5.5] : [-0.25, 1, 6.75],
+      p: [1.95, 0, 6.45],
+      gaze: lf < wMuch ? [1.95, 1, 5.5] : [-0.15, 1, 6.65],
       ...seq(lf, [
         [0, 'phone', 'smirk'],
         [wMuch, 'point', 'grin'],
@@ -113,8 +113,8 @@ export function stage(f: number): Stage {
     });
     P.push({
       who: 'teen',
-      p: [-1.45, 0, 6.45],
-      gaze: lf < wScore ? [-0.25, 1, 6.75] : 'cam',
+      p: [-1.15, 0, 6.25],
+      gaze: lf < wScore ? [-0.15, 1, 6.65] : 'cam',
       ...seq(lf, [
         [0, 'phone', 'smirk'],
         [wBest, 'lookSide', 'wink'],
@@ -128,9 +128,9 @@ export function stage(f: number): Stage {
     const wThink = W('phone', 'think');
     P.push({
       who: 'youngman',
-      p: [-0.25, 0, 6.75],
+      p: [-0.2, 0, 6.65],
       talk: true,
-      gaze: lf >= wAcct && lf < wMsgs ? [1.12, 1.15, 6.45] : 'cam',
+      gaze: lf >= wAcct && lf < wMsgs ? [0.85, 1.15, 6.45] : 'cam',
       ...seq(lf, [
         [0, 'eureka', 'proud'],
         [wAcct, 'point', 'happy'],
@@ -141,8 +141,8 @@ export function stage(f: number): Stage {
     });
     P.push({
       who: 'teen',
-      p: [-1.6, 0, 6.55],
-      gaze: [1.12, 1.15, 6.45],
+      p: [-1.25, 0, 6.25],
+      gaze: [0.85, 1.15, 6.45],
       ...seq(lf, [
         [0, 'lookSide', 'surprised'],
         [wStory, 'phone', 'happy'],
@@ -151,8 +151,8 @@ export function stage(f: number): Stage {
     });
     P.push({
       who: 'youngwoman',
-      p: [2.35, 0, 6.6],
-      gaze: [1.12, 1.15, 6.45],
+      p: [1.85, 0, 6.25],
+      gaze: [0.85, 1.15, 6.45],
       ...seq(lf, [
         [0, 'present', 'happy'],
         [wStory, 'phone', 'surprised'],
@@ -161,10 +161,10 @@ export function stage(f: number): Stage {
     });
     P.push({
       who: 'gamer',
-      p: [3.45, 0, 6.75],
+      p: [2.85, 0, 6.45],
       act: 'phone',
       expr: 'happy',
-      gaze: [1.12, 1.15, 6.45],
+      gaze: [0.85, 1.15, 6.45],
     });
   } else {
     const wDown = W('cta', 'download');
@@ -172,7 +172,7 @@ export function stage(f: number): Stage {
     const wAns = W('cta', 'answers');
     P.push({
       who: 'youngman',
-      p: [-0.25, 0, 6.75],
+      p: [-0.2, 0, 6.65],
       talk: true,
       pointUp: true,
       gaze: 'cam',
@@ -185,7 +185,7 @@ export function stage(f: number): Stage {
     });
     P.push({
       who: 'teen',
-      p: [-1.55, 0, 6.55],
+      p: [-1.2, 0, 6.25],
       gaze: 'cam',
       ...seq(lf, [
         [0, 'wave', 'happy'],
@@ -195,7 +195,7 @@ export function stage(f: number): Stage {
     });
     P.push({
       who: 'youngwoman',
-      p: [2.35, 0, 6.6],
+      p: [1.85, 0, 6.25],
       gaze: 'cam',
       ...seq(lf, [
         [0, 'present', 'happy'],
@@ -205,7 +205,7 @@ export function stage(f: number): Stage {
     });
     P.push({
       who: 'gamer',
-      p: [3.45, 0, 6.75],
+      p: [2.85, 0, 6.45],
       gaze: 'cam',
       ...seq(lf, [
         [0, 'cheer', 'happy'],
@@ -214,12 +214,11 @@ export function stage(f: number): Stage {
     });
   }
 
-  P.push({who: 'shopper', p: [8.0 - (f % 360) * 0.03, 0, 7.1], act: 'walk', expr: 'happy', basket: true, bg: true});
-  P.push({who: 'man', p: [-9.0 + (f % 420) * 0.035, 0, 7.25], act: 'walk', expr: 'neutral', bg: true});
-  P.push({who: 'grandma', p: [-2.0 + (f % 500) * 0.025, 0, 19.3], act: 'walk', expr: 'happy', bg: true});
-  P.push({who: 'kid', p: [-3.5 + (f % 500) * 0.025, 0, 19.3], act: 'walk', expr: 'grin', bg: true});
-  P.push({who: 'woman', p: [10.0 - (f % 460) * 0.03, 0, 19.6], act: 'walk', expr: 'happy', bg: true});
-  P.push({who: 'shopper2', p: [5.0, 0, 20.1], act: 'idle', expr: 'smug', gaze: [5.0, 1, 22.0], bg: true});
+  P.push({who: 'shopper', p: [14.0 - (f % 600) * 0.035, 0, 18.8], act: 'walk', expr: 'happy', basket: true, bg: true});
+  P.push({who: 'man', p: [-14.0 + (f % 650) * 0.035, 0, 19.4], act: 'walk', expr: 'neutral', bg: true});
+  P.push({who: 'grandma', p: [-6.0 + (f % 700) * 0.025, 0, 20.0], act: 'walk', expr: 'happy', bg: true});
+  P.push({who: 'kid', p: [-7.5 + (f % 700) * 0.025, 0, 20.6], act: 'walk', expr: 'grin', bg: true});
+  P.push({who: 'woman', p: [10.0 - (f % 600) * 0.03, 0, 21.2], act: 'walk', expr: 'happy', bg: true});
 
   autoGaze(P, Mt);
   return {
