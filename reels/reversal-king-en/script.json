@@ -1,0 +1,51 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "speed": 1.06,
+  "lead": 0.18,
+  "outro": 0.45,
+  "gap": 0.14,
+  "lines": [
+    {
+      "text": "Making real money in the market is never that easy.",
+      "say": "[serious] Making real money in the market... is never that easy.",
+      "pause": 0.2
+    },
+    {
+      "text": "Not every breakout you see is a real breakout.",
+      "say": "[calm] Not every breakout you see, is a real breakout.",
+      "pause": 0.2
+    },
+    {
+      "text": "Often the market traps traders in one direction, then suddenly flips and reverses hard.",
+      "say": "[excited] Often the market traps traders in one direction... [serious] then suddenly flips and reverses hard!",
+      "pause": 0.28
+    },
+    {
+      "text": "But a smart trader never rushes. He waits patiently for the exact level.",
+      "say": "[calm] But a smart trader never rushes. He waits patiently for the exact level.",
+      "pause": 0.22
+    },
+    {
+      "text": "Only when the market gives confirmation do you take the entry.",
+      "say": "[confident] Only when the market gives confirmation... do you take the entry!",
+      "pause": 0.24
+    },
+    {
+      "text": "For me, trading isn't about catching every move, it's waiting for the right moment.",
+      "say": "[calm] For me, trading isn't about catching every move, it's waiting for the right moment.",
+      "pause": 0.3
+    },
+    {
+      "text": "Remember: Patience is the real strategy.",
+      "say": "[serious] Remember: Patience is the real strategy.",
+      "pause": 0.25
+    },
+    {
+      "text": "This is Reversal King!",
+      "say": "[excited] This is Reversal King!",
+      "pause": 0.35
+    }
+  ]
+}
