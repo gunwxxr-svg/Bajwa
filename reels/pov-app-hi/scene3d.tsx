@@ -532,7 +532,7 @@ export const StoryAnimatedProps: React.FC<{mats: PlazaMats; f: number}> = ({mats
         })}
 
       {showPhone && (
-        <group position={[1.12, 1.15 + phoneBob, 6.45]} rotation={[0, -0.24 + phoneSpin, 0]} scale={phoneScale}>
+        <group position={[0.85, 1.15 + phoneBob, 6.45]} rotation={[0, -0.24 + phoneSpin, 0]} scale={phoneScale}>
           {/* Metallic outer bezel & chassis */}
           <M m={mats.phoneRim} p={[0, 0, 0]} s={[0.72, 1.42, 0.065]} />
           <M m={mats.phoneBody} p={[0, 0, 0.005]} s={[0.68, 1.38, 0.07]} />
