@@ -1,0 +1,95 @@
+{
+  "lang": "en",
+  "voice": "fish:536d3a5e000945adb7038665781a4aca",
+  "fish_model": "s3-pro-free",
+  "speed": 1.13,
+  "lead": 0.16,
+  "outro": 0.45,
+  "gap": 0.14,
+  "lines": [
+    {
+      "text": "Hey, be honest for a second.",
+      "say": "[excited] Hey, be honest for a second!",
+      "speed": 1.12,
+      "pause": 0.12
+    },
+    {
+      "text": "Your friends hype you up straight to your face, right?",
+      "say": "Your friends hype you up straight to your face, right?",
+      "speed": 1.15,
+      "pause": 0.12
+    },
+    {
+      "text": "But don't you ever wonder what they actually say behind your back?",
+      "say": "[whispers] But don't you ever wonder... [curious] what they actually say behind your back?",
+      "speed": 1.12,
+      "pause": 0.18
+    },
+    {
+      "text": "Imagine giving every friend a secret way to say whatever they want without their name.",
+      "say": "[excited] Imagine giving every friend a secret way to say whatever they want without their name!",
+      "speed": 1.15,
+      "pause": 0.16
+    },
+    {
+      "text": "Some would type, bro you are the best!",
+      "say": "[happy] Some would type, bro you are the best!",
+      "speed": 1.12,
+      "pause": 0.14
+    },
+    {
+      "text": "Someone else might say, bro you talk way too much!",
+      "say": "[sighs] Someone else might say, bro you talk way too much!",
+      "speed": 1.12,
+      "pause": 0.16
+    },
+    {
+      "text": "And one friend would definitely settle an old score for good!",
+      "say": "[laughs] And one friend would definitely settle an old score for good!",
+      "speed": 1.14,
+      "pause": 0.2
+    },
+    {
+      "text": "That is exactly why we built POV!",
+      "say": "[excited] That is exactly why we built P O V!",
+      "speed": 1.12,
+      "pause": 0.14
+    },
+    {
+      "text": "Just make your account, grab your POV link, and drop it straight onto your Instagram Story.",
+      "say": "Just make your account, grab your P O V link, and drop it straight onto your Instagram Story!",
+      "speed": 1.15,
+      "pause": 0.14
+    },
+    {
+      "text": "Now anyone can send you honest messages and questions anonymously, so you finally see what people really think about you!",
+      "say": "Now anyone can send you honest messages and questions anonymously, so you finally see what people really think about you!",
+      "speed": 1.15,
+      "pause": 0.18
+    },
+    {
+      "text": "So what are you waiting for?",
+      "say": "[excited] So what are you waiting for?",
+      "speed": 1.15,
+      "pause": 0.12
+    },
+    {
+      "text": "Go download POV right now, share your link, and find out the real truth.",
+      "say": "Go download P O V right now, share your link, and find out the real truth!",
+      "speed": 1.14,
+      "pause": 0.14
+    },
+    {
+      "text": "Grab it from the link in bio!",
+      "say": "Grab it from the link in bio!",
+      "speed": 1.10,
+      "pause": 0.16
+    },
+    {
+      "text": "POV, no names, just answers!",
+      "say": "[laughs] P O V... no names, just answers!",
+      "speed": 1.05,
+      "pause": 0.2
+    }
+  ]
+}
