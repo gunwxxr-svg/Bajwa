@@ -1,0 +1,16 @@
+{
+  "lang": "en",
+  "voice": "fish:016e754dd1f745daa2ea2ba8f3ca38be",
+  "fish_model": "s3-pro-free",
+  "speed": 1.12,
+  "lead": 0.12,
+  "outro": 0.25,
+  "gap": 0.08,
+  "lines": [
+    {
+      "text": "Oh man, this market is totally packed!",
+      "say": "[excited] Oh man, this market is totally packed!",
+      "pause": 0.15
+    }
+  ]
+}
