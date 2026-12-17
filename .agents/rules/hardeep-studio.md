@@ -70,8 +70,8 @@ Both `reel.json` manifests MUST set:
 
 **Audio + Visual Full Quality Rule:** Never leave videos plain or silent! Always build:
 - Rich procedural 3D environment (`set.tsx` + custom scene file + custom `look.ts` daylight/cinematic lighting + `"look": "full"` ink/face light).
-- Custom beat-synced stereo **`music.py`** (ducked cleanly under narration with Act turn pause/sting fade).
-- Custom `data/<story>/keys.json` & word-synced **`sfx.py`** (cut swishes, footsteps, UI/prop impacts).
+- Custom beat-synced stereo **`music.py`** based on `skills/animated-shorts-kit/code/tools/music_procedural.py` (ducked `-7 dB` under narration with Act turn pause/sting fade, supports Devanagari + English cues).
+- Custom `data/<story>/keys.json` & word-synced **`sfx.py`** based on `skills/animated-shorts-kit/code/tools/sfx_procedural.py` (pure procedural `numpy/scipy` swishes, footsteps, chimes, impacts — NEVER copy starter `tools/sfx.py`/`sfx_dense.py` pointing to missing `assets/sfx_dl/`).
 
 ---
 

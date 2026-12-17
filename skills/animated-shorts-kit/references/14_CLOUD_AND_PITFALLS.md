@@ -136,3 +136,7 @@ Every single item below caused a broken/wasted render in real production tests. 
      2. **Do NOT download the large `.mp4` onto Termux** (unless user asks).
      3. Give the user the **public, zero-login GitHub Release download URL**:
         `https://github.com/<owner>/<repo>/releases/download/reel-<slug>/<slug>.mp4`
+
+8. **Use Procedural `music_procedural.py` & `sfx_procedural.py` (Zero Missing `assets/sfx_dl/`)**
+   - Starter `tools/sfx.py` and `tools/sfx_dense.py` reference local `assets/sfx_dl/` packs that are NOT checked into cloud CI, and starter `tools/music.py` strips non-ASCII Devanagari words.
+   - Always adapt `tools/music_procedural.py` and `tools/sfx_procedural.py` into `reels/<slug>/music.py` and `reels/<slug>/sfx.py` (100% pure `numpy`/`scipy` audio + Unicode `[\w\u0900-\u097f]` Devanagari/English cue matching).
