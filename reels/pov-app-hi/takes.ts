@@ -11,7 +11,7 @@ export const TAKES: Take[] = [
     name: 'hook',
     why: 'wide 3D street plaza establishing shot arcing into friends whispering behind hero',
     keys: [
-      K(R.hook, ['youngman', 'teen', 'youngwoman'], 'FS', -26, 8, 52, {push: 1.07, settle: [0.06, 0.35]}),
+      K(R.hook, ['youngman', 'teen', 'youngwoman'], 'FS', -18, 8, 52, {push: 1.07, settle: [0.06, 0.35]}),
       K(T('hook', 'मुँह'), ['youngman', 'teen', 'youngwoman'], 'MS', 16, 5, 48, {move: 'arc', lead: 0.15, dur: 0.85, push: 1.06}),
       K(T('hook', 'पीठ'), 'youngman', 'MCU', -16, 4, 44, {move: 'dolly', lead: 0.15, dur: 0.7, push: 1.1}),
     ],
@@ -39,7 +39,7 @@ export const TAKES: Take[] = [
     name: 'cta',
     why: 'wide finale cheering cast + 3D phone + deep city view, landing on punchline',
     keys: [
-      K(R.cta, ['youngman', 'prop:phone', 'teen'], 'FS', -30, 8, 52, {move: 'arc', lead: 0.15, dur: 0.85, arc: 18, push: 1.07}),
+      K(R.cta, ['youngman', 'prop:phone', 'teen'], 'FS', -22, 8, 52, {move: 'arc', lead: 0.15, dur: 0.85, arc: 16, push: 1.07}),
       K(T('cta', 'जवाब'), ['youngman', 'prop:phone'], 'MS', 0, 4, 44, {move: 'dolly', lead: 0.15, dur: 0.65, push: 1.1}),
     ],
   },
