@@ -214,11 +214,11 @@ export function stage(f: number): Stage {
     });
   }
 
-  P.push({who: 'shopper', p: [14.0 - (f % 600) * 0.035, 0, 18.8], act: 'walk', expr: 'happy', basket: true, bg: true});
-  P.push({who: 'man', p: [-14.0 + (f % 650) * 0.035, 0, 19.4], act: 'walk', expr: 'neutral', bg: true});
-  P.push({who: 'grandma', p: [-6.0 + (f % 700) * 0.025, 0, 20.0], act: 'walk', expr: 'happy', bg: true});
-  P.push({who: 'kid', p: [-7.5 + (f % 700) * 0.025, 0, 20.6], act: 'walk', expr: 'grin', bg: true});
-  P.push({who: 'woman', p: [10.0 - (f % 600) * 0.03, 0, 21.2], act: 'walk', expr: 'happy', bg: true});
+  P.push({who: 'shopper', p: [8.0 - (f % 600) * 0.03, 0, 19.5], act: 'walk', expr: 'happy', basket: true, bg: true});
+  P.push({who: 'man', p: [-10.0 + (f % 650) * 0.03, 0, 20.0], act: 'walk', expr: 'neutral', bg: true});
+  P.push({who: 'grandma', p: [-6.0 + (f % 700) * 0.025, 0, 20.5], act: 'walk', expr: 'happy', bg: true});
+  P.push({who: 'kid', p: [-7.5 + (f % 700) * 0.025, 0, 21.0], act: 'walk', expr: 'grin', bg: true});
+  P.push({who: 'woman', p: [7.5 - (f % 600) * 0.025, 0, 21.5], act: 'walk', expr: 'happy', bg: true});
 
   autoGaze(P, Mt);
   return {
