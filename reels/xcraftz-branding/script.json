@@ -1,0 +1,15 @@
+{
+  "lang": "en",
+  "voice": "fish:6366ea69a97d41ada9eb855a64e56fba",
+  "fish_model": "s3-pro-free",
+  "speed": 1.1,
+  "lead": 0.1,
+  "outro": 0.4,
+  "gap": 0.25,
+  "lines": [
+    {"text": "\"", "say": "X Craftz banner one.", "pause": 0.2},
+    {"text": "\"", "say": "X Craftz Hindi banner two.", "pause": 0.2},
+    {"text": "\"", "say": "X Craftz profile icon.", "pause": 0.2},
+    {"text": "\"", "say": "X Craftz Hindi profile icon.", "pause": 0.2}
+  ]
+}
