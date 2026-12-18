@@ -1,0 +1,41 @@
+{
+  "lang": "hi",
+  "voice": "fish:0de8162a9e384545a0106046b57488a7",
+  "fish_model": "s3-pro-free",
+  "speed": 1.15,
+  "lead": 0.16,
+  "outro": 0.45,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "दुनिया के सबसे बड़े खेलों में से एक खेल... Stock Market! यहाँ हर सेकंड लाखों रुपये का खेल होता है। लेकिन क्या तुम जानते हो? Market में सबसे बड़ा खतरा Loss नहीं है... सबसे बड़ा खतरा है तुम्हारा गलत फैसला!",
+      "say": "[excited] दुनिया के सबसे बड़े खेलों में से एक खेल... Stock Market! यहाँ हर सेकंड लाखों रुपये का खेल होता है। [serious] लेकिन क्या तुम जानते हो? Market में सबसे बड़ा खतरा Loss नहीं है... सबसे बड़ा खतरा है तुम्हारा गलत फैसला!",
+      "pause": 0.2
+    },
+    {
+      "text": "कभी एक Candle आसमान छूती है, तो अगले ही पल पूरा Market पलट जाता है। लोग Breakout देखकर Entry लेते हैं... और Market अचानक Reversal दे देता है!",
+      "say": "[excited] कभी एक Candle आसमान छूती है, तो अगले ही पल पूरा Market पलट जाता है। लोग Breakout देखकर Entry लेते हैं... और Market अचानक Reversal दे देता है!",
+      "pause": 0.22
+    },
+    {
+      "text": "लेकिन एक Trader की सोच अलग होती है। वह भीड़ के पीछे नहीं भागता... वह इंतजार करता है।",
+      "say": "[calm] लेकिन एक Trader की सोच अलग होती है। वह भीड़ के पीछे नहीं भागता... वह इंतजार करता है।",
+      "pause": 0.2
+    },
+    {
+      "text": "कहाँ Buyers फँस रहे हैं? कहाँ Sellers कमजोर पड़ रहे हैं? और कहाँ Market अपनी असली Direction दिखाने वाला है? हर Level एक कहानी बताता है... हर Candle एक संकेत देती है।",
+      "say": "[confident] कहाँ Buyers फँस रहे हैं? कहाँ Sellers कमजोर पड़ रहे हैं? और कहाँ Market अपनी असली Direction दिखाने वाला है? हर Level एक कहानी बताता है... हर Candle एक संकेत देती है।",
+      "pause": 0.22
+    },
+    {
+      "text": "लेकिन याद रखना... Market में सबसे तेज भागने वाला नहीं, बल्कि सही मौके का इंतजार करने वाला Trader आगे निकलता है।",
+      "say": "[serious] लेकिन याद रखना... Market में सबसे तेज भागने वाला नहीं, बल्कि सही मौके का इंतजार करने वाला Trader आगे निकलता है।",
+      "pause": 0.2
+    },
+    {
+      "text": "No Emotion. No Blind Entry. Only Discipline. I AM REVERSAL KING!",
+      "say": "[confident] No Emotion. No Blind Entry. Only Discipline! [excited] I AM REVERSAL KING!",
+      "pause": 0.35
+    }
+  ]
+}

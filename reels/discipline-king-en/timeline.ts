@@ -1,0 +1,19 @@
+// Placeholder timeline (regenerated in CI by engine/tools/timeline.py)
+export const FPS = 30;
+export const OLD_TOTAL = 1200;
+export const WORDS: [string, number, number][] = [
+  ['One', 0.2, 0.5], ['of', 0.5, 0.7], ['the', 0.7, 0.9], ['biggest', 0.9, 1.4], ['games', 1.4, 1.8], ['in', 1.8, 2.0], ['the', 2.0, 2.2], ['entire', 2.2, 2.6], ['world...', 2.6, 3.1], ['the', 3.2, 3.4], ['Stock', 3.4, 3.8], ['Market!', 3.8, 4.3], ['Millions', 4.5, 5.0], ['move', 5.0, 5.4], ['here', 5.4, 5.7], ['every', 5.7, 6.1], ['single', 6.1, 6.5], ['second.', 6.5, 7.0], ['But', 7.2, 7.5], ['do', 7.5, 7.7], ['you', 7.7, 7.9], ['know', 7.9, 8.2], ['the', 8.2, 8.4], ['real', 8.4, 8.7], ['danger?', 8.7, 9.2], ["It's", 9.4, 9.7], ['not', 9.7, 9.9], ['a', 9.9, 10.1], ['loss...', 10.1, 10.6], ['the', 10.7, 10.9], ['biggest', 10.9, 11.4], ['danger', 11.4, 11.8], ['is', 11.8, 12.0], ['your', 12.0, 12.3], ['wrong', 12.3, 12.7], ['decision!', 12.7, 13.3],
+  ['One', 13.5, 13.8], ['moment', 13.8, 14.3], ['a', 14.3, 14.5], ['candle', 14.5, 15.0], ['shoots', 15.0, 15.4], ['to', 15.4, 15.6], ['the', 15.6, 15.8], ['sky,', 15.8, 16.3], ['the', 16.4, 16.7], ['next', 16.7, 17.0], ['second', 17.0, 17.5], ['the', 17.5, 17.8], ['whole', 17.8, 18.2], ['market', 18.2, 18.7], ['flips.', 18.7, 19.2], ['People', 19.4, 19.8], ['see', 19.8, 20.1], ['a', 20.1, 20.3], ['Breakout', 20.3, 20.9], ['and', 20.9, 21.1], ['jump', 21.1, 21.5], ['in...', 21.5, 21.9], ['and', 22.0, 22.2], ['the', 22.2, 22.6], ['market', 22.6, 23.1], ['hits', 23.1, 23.4], ['a', 23.4, 23.6], ['sudden', 23.6, 24.1], ['Reversal!', 24.1, 24.7],
+  ['But', 24.9, 25.2], ['a', 25.2, 25.4], ['real', 25.4, 25.7], ['trader', 25.7, 26.2], ['thinks', 26.2, 26.6], ['differently.', 26.6, 27.3], ['He', 27.5, 27.7], ['never', 27.7, 28.1], ['chases', 28.1, 28.6], ['the', 28.6, 28.8], ['crowd...', 28.8, 29.3], ['he', 29.5, 29.7], ['waits.', 29.7, 30.2],
+  ['Where', 30.4, 30.8], ['are', 30.8, 31.0], ['buyers', 31.0, 31.5], ['getting', 31.5, 32.0], ['trapped?', 32.0, 32.6], ['Where', 32.7, 33.1], ['are', 33.1, 33.3], ['sellers', 33.3, 33.8], ['losing', 33.8, 34.3], ['strength?', 34.3, 34.9], ['And', 35.0, 35.2], ['where', 35.2, 35.6], ['is', 35.6, 35.8], ['the', 35.8, 36.0], ['market', 36.0, 36.5], ['about', 36.5, 36.9], ['to', 36.9, 37.1], ['show', 37.1, 37.5], ['its', 37.5, 37.7], ['true', 37.7, 38.1], ['Direction?', 38.1, 38.8], ['Every', 38.9, 39.3], ['level', 39.3, 39.7], ['tells', 39.7, 40.1], ['a', 40.1, 40.3], ['story...', 40.3, 40.8], ['every', 40.9, 41.3], ['candle', 41.3, 41.8], ['gives', 41.8, 42.2], ['a', 42.2, 42.4], ['signal.', 42.4, 43.0],
+  ['Just', 43.2, 43.5], ['remember...', 43.5, 44.1], ['in', 44.2, 44.4], ['the', 44.4, 44.6], ['market,', 44.6, 45.1], ["it's", 45.1, 45.4], ['never', 45.4, 45.8], ['the', 45.8, 46.0], ['fastest', 46.0, 46.5], ['runner', 46.5, 47.0], ['who', 47.0, 47.2], ['wins,', 47.2, 47.7], ["it's", 47.8, 48.1], ['the', 48.1, 48.3], ['trader', 48.3, 48.8], ['who', 48.8, 49.0], ['waits', 49.0, 49.5], ['for', 49.5, 49.7], ['the', 49.7, 49.9], ['exact', 49.9, 50.4], ['right', 50.4, 50.8], ['moment.', 50.8, 51.4],
+  ['No', 51.6, 51.9], ['Emotion.', 51.9, 52.5], ['No', 52.6, 52.9], ['Blind', 52.9, 53.3], ['Entry.', 53.3, 53.8], ['Only', 53.9, 54.3], ['Discipline.', 54.3, 55.0], ['I', 55.2, 55.4], ['AM', 55.4, 55.7], ['REVERSAL', 55.7, 56.3], ['KING!', 56.3, 56.9]
+];
+export const CAPS: [number, number][] = [[0, 2], [3, 5]];
+export const SHOT_START: Record<string, number> = {hook: 0, crowd: 405, mindset: 747, levels: 912, discipline: 1296, king: 1548};
+export const SHOT_REAL: Record<string, number> = {hook: 0, crowd: 13.5, mindset: 24.9, levels: 30.4, discipline: 43.2, king: 51.6};
+export const WORDS_REAL = WORDS;
+export const END_REAL = 57.5;
+export const VOICE_END = 57.5;
+export const WARP: [number, number][] = [[0, 0], [57.5, 57.5]];
+export const warp = (t: number) => t;
