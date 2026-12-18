@@ -1,0 +1,101 @@
+{
+  "lang": "en",
+  "voice": "fish:0873499c22e24d13b074fa76d27562e5",
+  "fish_model": "s3-pro-free",
+  "speed": 1.08,
+  "lead": 0.14,
+  "outro": 0.45,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "Bro, if your friends act all innocent to your face,",
+      "say": "[excited] Bro, if your friends act all innocent to your face,",
+      "speed": 1.08,
+      "pause": 0.10
+    },
+    {
+      "text": "don't assume they're actually innocent!",
+      "say": "[laughs] don't assume they're actually innocent!",
+      "speed": 1.08,
+      "pause": 0.18
+    },
+    {
+      "text": "Because every group has that one friend who says to your face,",
+      "say": "Because every group has that one friend who says to your face,",
+      "speed": 1.10,
+      "pause": 0.10
+    },
+    {
+      "text": "Bro, you're my best friend!",
+      "say": "[happy] Bro, you're my best friend!",
+      "speed": 1.04,
+      "pause": 0.14
+    },
+    {
+      "text": "And behind your back, roasts you the hardest! Total clown move!",
+      "say": "[sighs] And behind your back, roasts you the hardest! Total clown move!",
+      "speed": 1.08,
+      "pause": 0.16
+    },
+    {
+      "text": "But now everyone gets exposed!",
+      "say": "[excited] But now everyone gets exposed!",
+      "speed": 1.06,
+      "pause": 0.18
+    },
+    {
+      "text": "Because POV is finally here!",
+      "say": "[excited] Because P O V is finally here!",
+      "speed": 1.06,
+      "pause": 0.12
+    },
+    {
+      "text": "A platform where you share your link with friends",
+      "say": "A platform where you share your link with friends",
+      "speed": 1.10,
+      "pause": 0.10
+    },
+    {
+      "text": "and get anonymous answers and messages without any names.",
+      "say": "and get anonymous answers and messages without any names.",
+      "speed": 1.10,
+      "pause": 0.14
+    },
+    {
+      "text": "Now you'll finally see what your friends really think about you!",
+      "say": "[curious] Now you'll finally see what your friends really think about you!",
+      "speed": 1.08,
+      "pause": 0.18
+    },
+    {
+      "text": "So what are you waiting for?",
+      "say": "[excited] So what are you waiting for?",
+      "speed": 1.08,
+      "pause": 0.10
+    },
+    {
+      "text": "Download POV today, create your link, and drop it in the group chat.",
+      "say": "Download P O V today, create your link, and drop it in the group chat!",
+      "speed": 1.10,
+      "pause": 0.14
+    },
+    {
+      "text": "Just remember one thing,",
+      "say": "[whispers] Just remember one thing...",
+      "speed": 1.00,
+      "pause": 0.14
+    },
+    {
+      "text": "if your friendship survives after reading the replies, you got lucky!",
+      "say": "[laughs] if your friendship survives after reading the replies, you got lucky!",
+      "speed": 1.06,
+      "pause": 0.16
+    },
+    {
+      "text": "Download POV, because the real truth is coming out!",
+      "say": "[excited] Download P O V, because the real truth is coming out!",
+      "speed": 1.04,
+      "pause": 0.22
+    }
+  ]
+}
