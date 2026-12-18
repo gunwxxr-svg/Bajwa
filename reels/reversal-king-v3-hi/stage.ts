@@ -26,11 +26,11 @@ export function stage(f: number): Stage {
   const cars: CarP[] = [];
 
   if (s.name === 'hook' || s.name === 'breakout') {
-    const cxE = -24 + ((f * 0.24) % 60);
-    const cxW = 24 - ((f * 0.22) % 60);
+    const cxE = -8 + f * 0.25;
+    const cxW = 8 - f * 0.25;
     cars.push(
-      {p: [cxE, 0, LANE_E], ry: 0, col: '#c8432a', spin: f * 0.24},
-      {p: [cxW, 0, LANE_W], ry: Math.PI, col: '#2f6f73', spin: f * 0.22},
+      {p: [cxE, 0, LANE_E], ry: 0, col: '#c8432a', spin: f * 0.25},
+      {p: [cxW, 0, LANE_W], ry: Math.PI, col: '#2f6f73', spin: f * 0.25},
       {p: [-9.5, 0, 9.45], ry: 0, col: '#2a5f9a'},
       {p: [9.5, 0, 9.45], ry: 0, col: '#e9b64a'},
     );
