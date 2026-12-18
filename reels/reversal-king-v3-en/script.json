@@ -1,0 +1,41 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "speed": 1.08,
+  "lead": 0.16,
+  "outro": 0.45,
+  "gap": 0.14,
+  "lines": [
+    {
+      "text": "If you want to make real money in the market, remember one thing... The market never moves in a straight line!",
+      "say": "[serious] If you want to make real money in the market, remember one thing... [confident] The market never moves in a straight line!",
+      "pause": 0.22
+    },
+    {
+      "text": "Sometimes it traps everyone with a fake Breakout, and sometimes it scares everyone with a sharp Breakdown.",
+      "say": "[excited] Sometimes it traps everyone with a fake Breakout, and sometimes it scares everyone with a sharp Breakdown!",
+      "pause": 0.2
+    },
+    {
+      "text": "But the real game begins right where most traders lose all their Control.",
+      "say": "[serious] But the real game begins right where most traders lose all their Control.",
+      "pause": 0.24
+    },
+    {
+      "text": "I never chase every single Candle. I wait for the exact Level, the right Confirmation, and the perfect moment.",
+      "say": "[calm] I never chase every single Candle. I wait for the exact Level, the right Confirmation, and the perfect moment.",
+      "pause": 0.22
+    },
+    {
+      "text": "Because my goal is never to take every Trade, my goal is to take the right Trade.",
+      "say": "[confident] Because my goal is never to take every Trade, my goal is to take the right Trade.",
+      "pause": 0.22
+    },
+    {
+      "text": "You don't need to beat the market... You need to Control yourself! This is not gambling... This is Reversal King!",
+      "say": "[serious] You don't need to beat the market... You need to Control yourself! [excited] This is not gambling... This is Reversal King!",
+      "pause": 0.35
+    }
+  ]
+}
