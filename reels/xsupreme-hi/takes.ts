@@ -3,7 +3,7 @@ import {T} from '../../engine/core/clock';
 import {SHOT_REAL as R} from './timeline';
 
 export const PROPS: Props = {
-  kiosk: [[1.05, 1.15, 5.15], [0.55, 1.0, 0.25]],
+  kiosk: [[1.05, 1.15, 5.25], [0.55, 1.0, 0.25]],
   pad: [[0.85, 1.55, 6.25], [0.42, 0.35, 0.22]],
 };
 

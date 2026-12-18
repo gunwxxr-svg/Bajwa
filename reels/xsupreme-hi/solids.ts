@@ -6,7 +6,7 @@ export const SOLIDS: Box[] = [
   [-3.85, -2.95, 0, 2.2, 4.4, 5.4, 'left arcade cabinet'],
   [2.95, 3.85, 0, 2.2, 4.4, 5.4, 'right arcade cabinet'],
   [-2.6, -1.0, 0, 1.6, 4.5, 5.5, 'gaming desk'],
-  [0.5, 1.6, 0, 2.1, 4.7, 5.6, 'xsupreme kiosk'],
+  [0.5, 1.6, 0, 2.1, 4.7, 5.12, 'xsupreme kiosk'],
   [-68, 68, -0.5, 0.0, -30, 50, 'street ground'],
   [-68, -66, 0, 32, -30, 50, 'west boundary'],
   [66, 68, 0, 32, -30, 50, 'east boundary'],
