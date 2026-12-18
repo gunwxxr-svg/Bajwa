@@ -1,0 +1,41 @@
+{
+  "lang": "hi",
+  "voice": "fish:0de8162a9e384545a0106046b57488a7",
+  "fish_model": "s3-pro-free",
+  "speed": 1.1,
+  "lead": 0.16,
+  "outro": 0.45,
+  "gap": 0.14,
+  "lines": [
+    {
+      "text": "Market में पैसा कमाना है तो एक बात हमेशा याद रखना... Market कभी सीधा नहीं चलता!",
+      "say": "[serious] Market में पैसा कमाना है तो एक बात हमेशा याद रखना... [confident] Market कभी सीधा नहीं चलता!",
+      "pause": 0.22
+    },
+    {
+      "text": "कभी Breakout दिखाकर फँसाता है, तो कभी Breakdown दिखाकर सबको डरा देता है।",
+      "say": "[excited] कभी Breakout दिखाकर फँसाता है, तो कभी Breakdown दिखाकर सबको डरा देता है!",
+      "pause": 0.2
+    },
+    {
+      "text": "लेकिन असली खेल वहाँ शुरू होता है, जहाँ ज्यादातर लोग अपना Control खो देते हैं।",
+      "say": "[serious] लेकिन असली खेल वहाँ शुरू होता है, जहाँ ज्यादातर लोग अपना Control खो देते हैं।",
+      "pause": 0.24
+    },
+    {
+      "text": "मैं हर Candle के पीछे नहीं भागता। मैं इंतजार करता हूँ सही Level का, सही Confirmation का और सही मौके का।",
+      "say": "[calm] मैं हर Candle के पीछे नहीं भागता। मैं इंतजार करता हूँ सही Level का, सही Confirmation का और सही मौके का।",
+      "pause": 0.22
+    },
+    {
+      "text": "क्योंकि मेरा मकसद हर Trade लेना नहीं, बल्कि सही Trade लेना है।",
+      "say": "[confident] क्योंकि मेरा मकसद हर Trade लेना नहीं, बल्कि सही Trade लेना है।",
+      "pause": 0.22
+    },
+    {
+      "text": "Market को हराना जरूरी नहीं... खुद पर Control रखना जरूरी है! This is not gambling... This is Reversal King!",
+      "say": "[serious] Market को हराना जरूरी नहीं... खुद पर Control रखना जरूरी है! [excited] This is not gambling... This is Reversal King!",
+      "pause": 0.35
+    }
+  ]
+}
