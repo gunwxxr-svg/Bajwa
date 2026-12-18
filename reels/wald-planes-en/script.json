@@ -1,0 +1,101 @@
+{
+  "lang": "en",
+  "voice": "fish:0873499c22e24d13b074fa76d27562e5",
+  "fish_model": "s3-pro-free",
+  "speed": 1.07,
+  "lead": 0.14,
+  "outro": 0.55,
+  "gap": 0.16,
+  "lines": [
+    {
+      "text": "He looked at a fighter plane shredded with bullet holes",
+      "say": "He looked at a fighter plane shredded with bullet holes...",
+      "speed": 1.05,
+      "pause": 0.14
+    },
+    {
+      "text": "and told the generals, \"Don't put a single piece of armor there.\"",
+      "say": "and told the generals, Don't put a single piece of armor there.",
+      "speed": 1.02,
+      "pause": 0.25
+    },
+    {
+      "text": "The room goes dead silent.",
+      "say": "[whispers] The room goes dead silent.",
+      "speed": 0.98,
+      "pause": 0.35
+    },
+    {
+      "text": "Then the commander bursts out laughing.",
+      "say": "[laughs] Then the commander bursts out laughing!",
+      "speed": 1.08,
+      "pause": 0.18
+    },
+    {
+      "text": "Every bomber limping back from war had its wings and tail torn apart,",
+      "say": "Every bomber limping back from war had its wings and tail torn apart,",
+      "speed": 1.08,
+      "pause": 0.12
+    },
+    {
+      "text": "so the generals wanted to bolt heavy steel right over the holes.",
+      "say": "so the generals wanted to bolt heavy steel right over the holes.",
+      "speed": 1.06,
+      "pause": 0.22
+    },
+    {
+      "text": "Instead, this quiet mathematician grabs a marker",
+      "say": "Instead, this quiet mathematician grabs a marker",
+      "speed": 1.06,
+      "pause": 0.10
+    },
+    {
+      "text": "and circles the only two spots without a scratch, the engine and the cockpit.",
+      "say": "and circles the only two spots without a scratch... the engine, and the cockpit.",
+      "speed": 1.04,
+      "pause": 0.16
+    },
+    {
+      "text": "\"Put the armor here,\" he says.",
+      "say": "Put the armor here, he says.",
+      "speed": 1.00,
+      "pause": 0.22
+    },
+    {
+      "text": "One officer asks if he's a spy. Why protect the only parts that aren't getting hit?",
+      "say": "[excited] One officer asks if he's a spy! Why protect the only parts that aren't getting hit?",
+      "speed": 1.08,
+      "pause": 0.28
+    },
+    {
+      "text": "You see, the generals were only counting the planes that made it back.",
+      "say": "[calm] You see, the generals were only counting the planes that made it back.",
+      "speed": 1.02,
+      "pause": 0.16
+    },
+    {
+      "text": "They forgot about the ones at the bottom of the ocean.",
+      "say": "[sighs] They forgot about the ones at the bottom of the ocean.",
+      "speed": 1.00,
+      "pause": 0.20
+    },
+    {
+      "text": "Planes were getting shot in the engine just as often, they just never survived to fly home.",
+      "say": "Planes were getting shot in the engine just as often... they just never survived to fly home.",
+      "speed": 1.04,
+      "pause": 0.26
+    },
+    {
+      "text": "Those bullet holes weren't showing where the planes were weak.",
+      "say": "Those bullet holes weren't showing where the planes were weak.",
+      "speed": 1.02,
+      "pause": 0.16
+    },
+    {
+      "text": "They were showing where a plane could get hit and still come home.",
+      "say": "They were showing where a plane could get hit... and still come home.",
+      "speed": 0.98,
+      "pause": 0.25
+    }
+  ]
+}
