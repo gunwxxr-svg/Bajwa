@@ -1,0 +1,41 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "speed": 1.12,
+  "lead": 0.16,
+  "outro": 0.45,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "Do you run your own Business, yet you still don't have a Website? Or maybe you have an Instagram and Facebook Business Profile, with nobody to Manage it properly?",
+      "say": "[excited] Do you run your own Business, yet you still don't have a Website? [serious] Or maybe you have an Instagram and Facebook Business Profile, with nobody to Manage it properly?",
+      "pause": 0.2
+    },
+    {
+      "text": "Then stop worrying right now! We help give your business a bold new identity in the Digital world.",
+      "say": "[confident] Then stop worrying right now! We help give your business a bold new identity in the Digital world.",
+      "pause": 0.2
+    },
+    {
+      "text": "We build Professional Websites, run high-converting Meta Ads Management, and handle your complete Social Media Management.",
+      "say": "[excited] We build Professional Websites, run high-converting Meta Ads Management, and handle your complete Social Media Management!",
+      "pause": 0.2
+    },
+    {
+      "text": "And all of it tailored to your Budget, at an Affordable Price!",
+      "say": "[confident] And all of it tailored to your Budget, at an Affordable Price!",
+      "pause": 0.22
+    },
+    {
+      "text": "Whether you want a brand-new Website, targeted Facebook and Instagram Ads, or full Online Branding for your business... partner with us!",
+      "say": "[calm] Whether you want a brand-new Website, targeted Facebook and Instagram Ads, or full Online Branding for your business... [excited] partner with us!",
+      "pause": 0.22
+    },
+    {
+      "text": "DM us on Instagram today and take the very first step to grow your business in the Digital world!",
+      "say": "[excited] DM us on Instagram today and take the very first step to grow your business in the Digital world!",
+      "pause": 0.35
+    }
+  ]
+}

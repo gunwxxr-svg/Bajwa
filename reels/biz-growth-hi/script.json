@@ -1,0 +1,41 @@
+{
+  "lang": "hi",
+  "voice": "fish:0de8162a9e384545a0106046b57488a7",
+  "fish_model": "s3-pro-free",
+  "speed": 1.15,
+  "lead": 0.16,
+  "outro": 0.45,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "क्या आपका भी कोई Business है? लेकिन अभी तक आपकी कोई Website नहीं है? या फिर Instagram और Facebook पर आपकी Business Profile तो है, लेकिन उसे सही तरीके से Manage करने वाला कोई नहीं?",
+      "say": "[excited] क्या आपका भी कोई Business है? लेकिन अभी तक आपकी कोई Website नहीं है? [serious] या फिर Instagram और Facebook पर आपकी Business Profile तो है, लेकिन उसे सही तरीके से Manage करने वाला कोई नहीं?",
+      "pause": 0.2
+    },
+    {
+      "text": "तो अब चिंता छोड़िए! हम आपके Business को Digital दुनिया में एक नई पहचान दिलाने में मदद करते हैं।",
+      "say": "[confident] तो अब चिंता छोड़िए! हम आपके Business को Digital दुनिया में एक नई पहचान दिलाने में मदद करते हैं।",
+      "pause": 0.2
+    },
+    {
+      "text": "हम बनाते हैं Professional Websites, करते हैं Meta Ads Management और संभालते हैं आपका पूरा Social Media Management.",
+      "say": "[excited] हम बनाते हैं Professional Websites, करते हैं Meta Ads Management और संभालते हैं आपका पूरा Social Media Management!",
+      "pause": 0.2
+    },
+    {
+      "text": "वो भी आपके Budget के हिसाब से, Affordable Price में!",
+      "say": "[confident] वो भी आपके Budget के हिसाब से, Affordable Price में!",
+      "pause": 0.22
+    },
+    {
+      "text": "चाहे आपको अपनी नई Website बनवानी हो, Facebook और Instagram पर Ads चलवाने हों, या अपने Business की Online Branding करवानी हो... हमसे जुड़िए!",
+      "say": "[calm] चाहे आपको अपनी नई Website बनवानी हो, Facebook और Instagram पर Ads चलवाने हों, या अपने Business की Online Branding करवानी हो... [excited] हमसे जुड़िए!",
+      "pause": 0.22
+    },
+    {
+      "text": "आज ही हमें Instagram पर DM कीजिए और अपने Business को Digital दुनिया में आगे बढ़ाने का पहला कदम उठाइए!",
+      "say": "[excited] आज ही हमें Instagram पर DM कीजिए और अपने Business को Digital दुनिया में आगे बढ़ाने का पहला कदम उठाइए!",
+      "pause": 0.35
+    }
+  ]
+}
