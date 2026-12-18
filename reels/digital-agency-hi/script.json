@@ -1,0 +1,36 @@
+{
+  "lang": "hi",
+  "voice": "fish:0de8162a9e384545a0106046b57488a7",
+  "fish_model": "s3-pro-free",
+  "speed": 1.12,
+  "lead": 0.16,
+  "outro": 0.4,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "क्या आप भी अपना खुद का बिजनेस ऑनलाइन ले जाना चाहते हैं? या फिर आप अपनी खुद की Website या Gaming App बनवाना चाहते हैं?",
+      "say": "[excited] क्या आप भी अपना खुद का बिजनेस ऑनलाइन ले जाना चाहते हैं? या फिर आप अपनी खुद की Website या Gaming App बनवाना चाहते हैं?",
+      "pause": 0.18
+    },
+    {
+      "text": "तो अब आपको कहीं और जाने की जरूरत नहीं! हम आपके लिए लेकर आए हैं Professional Website Development, Game Development और Meta Ads की सुविधा।",
+      "say": "[confident] तो अब आपको कहीं और जाने की जरूरत नहीं! हम आपके लिए लेकर आए हैं Professional Website Development, Game Development और Meta Ads की सुविधा।",
+      "pause": 0.2
+    },
+    {
+      "text": "चाहे आपको अपने बिजनेस के लिए एक शानदार वेबसाइट चाहिए, अपना गेम बनवाना हो या Facebook और Instagram पर अपने बिजनेस का Advertisement चलाना हो। हम आपके आइडिया को डिजिटल रूप देने में आपकी मदद करेंगे।",
+      "say": "[calm] चाहे आपको अपने बिजनेस के लिए एक शानदार वेबसाइट चाहिए, अपना गेम बनवाना हो, या Facebook और Instagram पर अपने बिजनेस का Advertisement चलाना हो। [excited] हम आपके आइडिया को डिजिटल रूप देने में आपकी मदद करेंगे!",
+      "pause": 0.22
+    },
+    {
+      "text": "हमारी सभी Services Paid हैं और काम शुरू करने से पहले आपको पूरी जानकारी और Payment Details दी जाएंगी।",
+      "say": "[serious] हमारी सभी Services Paid हैं, और काम शुरू करने से पहले आपको पूरी जानकारी और Payment Details दी जाएंगी।",
+      "pause": 0.2
+    },
+    {
+      "text": "तो देर किस बात की? अगर आप भी अपना डिजिटल प्रोजेक्ट शुरू करना चाहते हैं, तो अभी हमें DM करें। Let's Build Something Amazing Together!",
+      "say": "[excited] तो देर किस बात की? अगर आप भी अपना डिजिटल प्रोजेक्ट शुरू करना चाहते हैं, तो अभी हमें DM करें! Let's Build Something Amazing Together!",
+      "pause": 0.3
+    }
+  ]
+}

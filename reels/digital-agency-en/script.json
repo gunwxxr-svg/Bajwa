@@ -1,0 +1,36 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "speed": 1.1,
+  "lead": 0.16,
+  "outro": 0.4,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "Ready to take your own business online? Or want your very own custom Website or Gaming App built from scratch?",
+      "say": "[excited] Ready to take your own business online? Or want your very own custom Website or Gaming App built from scratch?",
+      "pause": 0.18
+    },
+    {
+      "text": "Then stop searching right now! We bring you Professional Website Development, Game Development, and Meta Ads all under one roof.",
+      "say": "[confident] Then stop searching right now! We bring you Professional Website Development, Game Development, and Meta Ads all under one roof!",
+      "pause": 0.2
+    },
+    {
+      "text": "Whether your brand needs a stunning website, a custom mobile game, or high-converting Facebook and Instagram ads, we turn your idea into a real digital product.",
+      "say": "[calm] Whether your brand needs a stunning website, a custom mobile game, or high-converting Facebook and Instagram ads, [excited] we turn your idea into a real digital product!",
+      "pause": 0.22
+    },
+    {
+      "text": "All our services are paid, and before any work begins, you get complete project details and clear payment terms upfront.",
+      "say": "[serious] All our services are paid, and before any work begins, you get complete project details and clear payment terms upfront.",
+      "pause": 0.2
+    },
+    {
+      "text": "So why wait? If you are ready to launch your digital project, DM us right now. Let's Build Something Amazing Together!",
+      "say": "[excited] So why wait? If you are ready to launch your digital project, DM us right now! Let's Build Something Amazing Together!",
+      "pause": 0.3
+    }
+  ]
+}
