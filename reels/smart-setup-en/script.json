@@ -1,0 +1,41 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "speed": 1.12,
+  "lead": 0.16,
+  "outro": 0.45,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "Want to know a secret? In the Stock Market, the biggest loss doesn't happen when the market crashes... The biggest loss happens when someone enters without understanding the market!",
+      "say": "[serious] Want to know a secret? In the Stock Market, the biggest loss doesn't happen when the market crashes... [confident] The biggest loss happens when someone enters without understanding the market!",
+      "pause": 0.2
+    },
+    {
+      "text": "One Breakout pulls thousands of traders right in... and the very next second, the market flips its Direction! That is the real game of the market!",
+      "say": "[excited] One Breakout pulls thousands of traders right in... and the very next second, the market flips its Direction! That is the real game of the market!",
+      "pause": 0.22
+    },
+    {
+      "text": "But I never buy just seeing a Green Candle... and I never sell just seeing a Red Candle.",
+      "say": "[calm] But I never buy just seeing a Green Candle... and I never sell just seeing a Red Candle.",
+      "pause": 0.2
+    },
+    {
+      "text": "I wait patiently for Support and Resistance, for the Trendline, and for that exact Confirmation where my Setup forms. Because my job isn't catching every single move... my job is spotting the right moment!",
+      "say": "[confident] I wait patiently for Support and Resistance, for the Trendline, and for that exact Confirmation where my Setup forms. Because my job isn't catching every single move... my job is spotting the right moment!",
+      "pause": 0.22
+    },
+    {
+      "text": "Remember... money in the market isn't made by just jumping in, it is made by taking the right decision.",
+      "say": "[serious] Remember... money in the market isn't made by just jumping in, it is made by taking the right decision.",
+      "pause": 0.2
+    },
+    {
+      "text": "Trade Smart. Stay Disciplined. THIS IS REVERSAL KING!",
+      "say": "[confident] Trade Smart. Stay Disciplined! [excited] THIS IS REVERSAL KING!",
+      "pause": 0.35
+    }
+  ]
+}

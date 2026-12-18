@@ -1,0 +1,41 @@
+{
+  "lang": "hi",
+  "voice": "fish:0de8162a9e384545a0106046b57488a7",
+  "fish_model": "s3-pro-free",
+  "speed": 1.15,
+  "lead": 0.16,
+  "outro": 0.45,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "एक बात बताऊँ? Stock Market में सबसे ज्यादा नुकसान तब नहीं होता, जब Market गिरता है... सबसे ज्यादा नुकसान तब होता है, जब इंसान Market को समझे बिना अपनी Entry ले लेता है!",
+      "say": "[serious] एक बात बताऊँ? Stock Market में सबसे ज्यादा नुकसान तब नहीं होता, जब Market गिरता है... [confident] सबसे ज्यादा नुकसान तब होता है, जब इंसान Market को समझे बिना अपनी Entry ले लेता है!",
+      "pause": 0.2
+    },
+    {
+      "text": "कभी एक Breakout हजारों Traders को अपनी तरफ खींचता है... और अगले ही पल Market अपनी Direction बदल देता है! यही है Market का असली खेल!",
+      "say": "[excited] कभी एक Breakout हजारों Traders को अपनी तरफ खींचता है... और अगले ही पल Market अपनी Direction बदल देता है! यही है Market का असली खेल!",
+      "pause": 0.22
+    },
+    {
+      "text": "लेकिन मैं हर Green Candle देखकर Buy नहीं करता... और हर Red Candle देखकर Sell नहीं करता।",
+      "say": "[calm] लेकिन मैं हर Green Candle देखकर Buy नहीं करता... और हर Red Candle देखकर Sell नहीं करता।",
+      "pause": 0.2
+    },
+    {
+      "text": "मैं इंतजार करता हूँ Support और Resistance का, Trendline का और उस Confirmation का, जहाँ मेरा Setup बनता है। क्योंकि मेरा काम Market की हर Move पकड़ना नहीं... मेरा काम है सही मौके को पहचानना!",
+      "say": "[confident] मैं इंतजार करता हूँ Support और Resistance का, Trendline का और उस Confirmation का, जहाँ मेरा Setup बनता है। क्योंकि मेरा काम Market की हर Move पकड़ना नहीं... मेरा काम है सही मौके को पहचानना!",
+      "pause": 0.22
+    },
+    {
+      "text": "याद रखना... Market में पैसा सिर्फ Entry लेने से नहीं, सही फैसला लेने से बनता है।",
+      "say": "[serious] याद रखना... Market में पैसा सिर्फ Entry लेने से नहीं, सही फैसला लेने से बनता है।",
+      "pause": 0.2
+    },
+    {
+      "text": "Trade Smart. Stay Disciplined. THIS IS REVERSAL KING!",
+      "say": "[confident] Trade Smart. Stay Disciplined! [excited] THIS IS REVERSAL KING!",
+      "pause": 0.35
+    }
+  ]
+}
