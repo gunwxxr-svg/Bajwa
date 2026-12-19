@@ -2,106 +2,106 @@
   "lang": "en",
   "voice": "fish:0873499c22e24d13b074fa76d27562e5",
   "fish_model": "s3-pro-free",
-  "speed": 1.06,
-  "lead": 0.14,
-  "outro": 0.45,
-  "gap": 0.12,
+  "speed": 1.25,
+  "lead": 0.12,
+  "outro": 0.35,
+  "gap": 0.08,
   "lines": [
     {
       "text": "Tenants in a brand-new skyscraper threatened to move out because the elevators were too slow,",
       "say": "[serious] Tenants in a brand-new skyscraper threatened to move out because the elevators were too slow,",
-      "speed": 1.06,
-      "pause": 0.10
+      "speed": 1.25,
+      "pause": 0.06
     },
     {
       "text": "and the owner fixed it without touching a single wire.",
       "say": "[curious] and the owner fixed it without touching a single wire.",
-      "speed": 1.05,
-      "pause": 0.18
+      "speed": 1.24,
+      "pause": 0.12
     },
     {
       "text": "Engineers quoted him millions to rip out the shafts and install faster motors.",
       "say": "Engineers quoted him millions to rip out the shafts and install faster motors.",
-      "speed": 1.08,
-      "pause": 0.12
+      "speed": 1.26,
+      "pause": 0.08
     },
     {
       "text": "He didn't have the money, and his biggest clients were already packing their boxes.",
       "say": "[sighs] He didn't have the money, and his biggest clients were already packing their boxes.",
-      "speed": 1.06,
-      "pause": 0.14
+      "speed": 1.25,
+      "pause": 0.09
     },
     {
       "text": "Then a young intern walked in and said, Just hang mirrors next to the doors.",
       "say": "[excited] Then a young intern walked in and said... Just hang mirrors next to the doors.",
-      "speed": 1.05,
-      "pause": 0.14
+      "speed": 1.24,
+      "pause": 0.09
     },
     {
       "text": "The board laughed him out of the room. What's a mirror going to do, pull the cables faster?",
       "say": "[laughs] The board laughed him out of the room. What's a mirror going to do, pull the cables faster?",
-      "speed": 1.07,
-      "pause": 0.20
+      "speed": 1.26,
+      "pause": 0.14
     },
     {
       "text": "Out of options, the owner caved and lined every lobby with giant mirrors,",
       "say": "Out of options, the owner caved and lined every lobby with giant mirrors,",
-      "speed": 1.08,
-      "pause": 0.10
+      "speed": 1.26,
+      "pause": 0.06
     },
     {
       "text": "bracing for the complaints to get even worse.",
       "say": "[nervous] bracing for the complaints to get even worse.",
-      "speed": 1.05,
-      "pause": 0.14
+      "speed": 1.24,
+      "pause": 0.09
     },
     {
       "text": "A week goes by. Nothing.",
       "say": "[whispers] A week goes by... Nothing.",
-      "speed": 1.00,
-      "pause": 0.16
+      "speed": 1.18,
+      "pause": 0.10
     },
     {
       "text": "A month later, tenants are actually thanking him for finally upgrading the elevators.",
       "say": "[excited] A month later, tenants are actually thanking him for finally upgrading the elevators!",
-      "speed": 1.06,
-      "pause": 0.20
+      "speed": 1.25,
+      "pause": 0.14
     },
     {
       "text": "You see, the elevators never got a single second faster.",
       "say": "[serious] You see, the elevators never got a single second faster.",
-      "speed": 1.04,
-      "pause": 0.14
+      "speed": 1.22,
+      "pause": 0.09
     },
     {
       "text": "People didn't actually hate waiting, they hated having nothing to do while waiting.",
       "say": "People didn't actually hate waiting... they hated having nothing to do while waiting.",
-      "speed": 1.06,
-      "pause": 0.14
+      "speed": 1.25,
+      "pause": 0.09
     },
     {
       "text": "Put a mirror in front of them, and they fix their hair, check their outfit,",
       "say": "Put a mirror in front of them, and they fix their hair, check their outfit,",
-      "speed": 1.08,
-      "pause": 0.10
+      "speed": 1.26,
+      "pause": 0.06
     },
     {
       "text": "or sneak a look at the person next to them.",
       "say": "[laughs] or sneak a look at the person next to them.",
-      "speed": 1.05,
-      "pause": 0.18
+      "speed": 1.24,
+      "pause": 0.12
     },
     {
       "text": "Thirty seconds of staring at a metal door feels like forever.",
       "say": "[serious] Thirty seconds of staring at a metal door feels like forever.",
-      "speed": 1.03,
-      "pause": 0.14
+      "speed": 1.20,
+      "pause": 0.09
     },
     {
       "text": "Thirty seconds of staring at yourself disappears in a blink.",
       "say": "[excited] Thirty seconds of staring at yourself disappears in a blink.",
-      "speed": 1.03,
-      "pause": 0.22
+      "speed": 1.20,
+      "pause": 0.16
     }
   ]
 }

@@ -279,19 +279,19 @@ export const ElevatorMultiWorld: React.FC<{mats: ElevatorWorldMats; f: number}> 
   if (s.name === 'lobby_wait') {
     const pulse = f * 0.08;
     const wSlow = W('lobby_wait', hi ? 'धीमी' : 'slow');
-    const pSlow = pop(lf, wSlow, 0.8);
+    const pSlow = lf >= wSlow ? pop((lf - wSlow) / 10) : 0;
     return (
       <group>
         <mesh position={[0, -0.02, 0]} rotation={[-Math.PI / 2, 0, 0]} material={mats.marbleFloor} receiveShadow>
-          <planeGeometry args={[32, 32]} />
+          <planeGeometry args={[58, 58]} />
         </mesh>
-        <mesh position={[0, 7.6, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.lobbyWall}>
-          <planeGeometry args={[32, 32]} />
+        <mesh position={[0, 11.7, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.lobbyWall}>
+          <planeGeometry args={[58, 58]} />
         </mesh>
-        <mesh position={[0, 3.8, -12]} material={mats.lobbyWall}><planeGeometry args={[32, 8.2]} /></mesh>
-        <mesh position={[0, 3.8, 12]} rotation={[0, Math.PI, 0]} material={mats.lobbyWall}><planeGeometry args={[32, 8.2]} /></mesh>
-        <mesh position={[-12, 3.8, 0]} rotation={[0, Math.PI / 2, 0]} material={mats.lobbyWall}><planeGeometry args={[32, 8.2]} /></mesh>
-        <mesh position={[12, 3.8, 0]} rotation={[0, -Math.PI / 2, 0]} material={mats.lobbyWall}><planeGeometry args={[32, 8.2]} /></mesh>
+        <mesh position={[0, 5.8, -27]} material={mats.lobbyWall}><planeGeometry args={[58, 12]} /></mesh>
+        <mesh position={[0, 5.8, 27]} rotation={[0, Math.PI, 0]} material={mats.lobbyWall}><planeGeometry args={[58, 12]} /></mesh>
+        <mesh position={[-27, 5.8, 0]} rotation={[0, Math.PI / 2, 0]} material={mats.lobbyWall}><planeGeometry args={[58, 12]} /></mesh>
+        <mesh position={[27, 5.8, 0]} rotation={[0, -Math.PI / 2, 0]} material={mats.lobbyWall}><planeGeometry args={[58, 12]} /></mesh>
 
         <ElevatorDoors mats={mats} x={-1.6} pulse={pulse} />
         <ElevatorDoors mats={mats} x={1.6} pulse={pulse + 1.2} />
@@ -324,17 +324,17 @@ export const ElevatorMultiWorld: React.FC<{mats: ElevatorWorldMats; f: number}> 
   if (s.name === 'boardroom') {
     const wMirror = W('boardroom', hi ? 'शीशे' : 'mirrors');
     const showIdea = lf >= wMirror;
-    const pIdea = pop(lf, wMirror, 0.85);
+    const pIdea = showIdea ? pop((lf - wMirror) / 10) : 0;
     return (
       <group>
         <mesh position={[0, -0.02, 0]} rotation={[-Math.PI / 2, 0, 0]} material={mats.boardFloor} receiveShadow>
-          <planeGeometry args={[32, 32]} />
+          <planeGeometry args={[58, 58]} />
         </mesh>
-        <mesh position={[0, 7.6, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.boardWall}><planeGeometry args={[32, 32]} /></mesh>
-        <mesh position={[0, 3.8, -12]} material={mats.boardWall}><planeGeometry args={[32, 8.2]} /></mesh>
-        <mesh position={[0, 3.8, 12]} rotation={[0, Math.PI, 0]} material={mats.boardWall}><planeGeometry args={[32, 8.2]} /></mesh>
-        <mesh position={[-12, 3.8, 0]} rotation={[0, Math.PI / 2, 0]} material={mats.boardWall}><planeGeometry args={[32, 8.2]} /></mesh>
-        <mesh position={[12, 3.8, 0]} rotation={[0, -Math.PI / 2, 0]} material={mats.boardWall}><planeGeometry args={[32, 8.2]} /></mesh>
+        <mesh position={[0, 11.7, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.boardWall}><planeGeometry args={[58, 58]} /></mesh>
+        <mesh position={[0, 5.8, -27]} material={mats.boardWall}><planeGeometry args={[58, 12]} /></mesh>
+        <mesh position={[0, 5.8, 27]} rotation={[0, Math.PI, 0]} material={mats.boardWall}><planeGeometry args={[58, 12]} /></mesh>
+        <mesh position={[-27, 5.8, 0]} rotation={[0, Math.PI / 2, 0]} material={mats.boardWall}><planeGeometry args={[58, 12]} /></mesh>
+        <mesh position={[27, 5.8, 0]} rotation={[0, -Math.PI / 2, 0]} material={mats.boardWall}><planeGeometry args={[58, 12]} /></mesh>
 
         {/* Big executive presentation screen */}
         <group position={[0, 2.75, -3.4]} scale={0.95 + 0.1 * pIdea}>
@@ -367,18 +367,18 @@ export const ElevatorMultiWorld: React.FC<{mats: ElevatorWorldMats; f: number}> 
   if (s.name === 'mirrors_install') {
     const wMonth = W('mirrors_install', hi ? 'महीने' : 'month');
     const isMonth = lf >= wMonth;
-    const pMonth = pop(lf, wMonth, 0.85);
+    const pMonth = isMonth ? pop((lf - wMonth) / 10) : 0;
     const shimmer = 0.08 * Math.sin(f * 0.16);
     return (
       <group>
         <mesh position={[0, -0.02, 0]} rotation={[-Math.PI / 2, 0, 0]} material={mats.marbleFloor} receiveShadow>
-          <planeGeometry args={[32, 32]} />
+          <planeGeometry args={[58, 58]} />
         </mesh>
-        <mesh position={[0, 7.6, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.lobbyWall}><planeGeometry args={[32, 32]} /></mesh>
-        <mesh position={[0, 3.8, -12]} material={mats.lobbyWall}><planeGeometry args={[32, 8.2]} /></mesh>
-        <mesh position={[0, 3.8, 12]} rotation={[0, Math.PI, 0]} material={mats.lobbyWall}><planeGeometry args={[32, 8.2]} /></mesh>
-        <mesh position={[-12, 3.8, 0]} rotation={[0, Math.PI / 2, 0]} material={mats.lobbyWall}><planeGeometry args={[32, 8.2]} /></mesh>
-        <mesh position={[12, 3.8, 0]} rotation={[0, -Math.PI / 2, 0]} material={mats.lobbyWall}><planeGeometry args={[32, 8.2]} /></mesh>
+        <mesh position={[0, 11.7, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.lobbyWall}><planeGeometry args={[58, 58]} /></mesh>
+        <mesh position={[0, 5.8, -27]} material={mats.lobbyWall}><planeGeometry args={[58, 12]} /></mesh>
+        <mesh position={[0, 5.8, 27]} rotation={[0, Math.PI, 0]} material={mats.lobbyWall}><planeGeometry args={[58, 12]} /></mesh>
+        <mesh position={[-27, 5.8, 0]} rotation={[0, Math.PI / 2, 0]} material={mats.lobbyWall}><planeGeometry args={[58, 12]} /></mesh>
+        <mesh position={[27, 5.8, 0]} rotation={[0, -Math.PI / 2, 0]} material={mats.lobbyWall}><planeGeometry args={[58, 12]} /></mesh>
 
         <ElevatorDoors mats={mats} x={0} pulse={f * 0.15} />
 
@@ -408,13 +408,13 @@ export const ElevatorMultiWorld: React.FC<{mats: ElevatorWorldMats; f: number}> 
     return (
       <group>
         <mesh position={[0, -0.02, 0]} rotation={[-Math.PI / 2, 0, 0]} material={mats.labGrid} receiveShadow>
-          <planeGeometry args={[32, 32]} />
+          <planeGeometry args={[58, 58]} />
         </mesh>
-        <mesh position={[0, 8.0, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.labWall}><planeGeometry args={[32, 32]} /></mesh>
-        <mesh position={[0, 4.0, -12]} material={mats.labWall}><planeGeometry args={[32, 8.5]} /></mesh>
-        <mesh position={[0, 4.0, 12]} rotation={[0, Math.PI, 0]} material={mats.labWall}><planeGeometry args={[32, 8.5]} /></mesh>
-        <mesh position={[-12, 4.0, 0]} rotation={[0, Math.PI / 2, 0]} material={mats.labWall}><planeGeometry args={[32, 8.5]} /></mesh>
-        <mesh position={[12, 4.0, 0]} rotation={[0, -Math.PI / 2, 0]} material={mats.labWall}><planeGeometry args={[32, 8.5]} /></mesh>
+        <mesh position={[0, 11.7, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.labWall}><planeGeometry args={[58, 58]} /></mesh>
+        <mesh position={[0, 5.8, -27]} material={mats.labWall}><planeGeometry args={[58, 12]} /></mesh>
+        <mesh position={[0, 5.8, 27]} rotation={[0, Math.PI, 0]} material={mats.labWall}><planeGeometry args={[58, 12]} /></mesh>
+        <mesh position={[-27, 5.8, 0]} rotation={[0, Math.PI / 2, 0]} material={mats.labWall}><planeGeometry args={[58, 12]} /></mesh>
+        <mesh position={[27, 5.8, 0]} rotation={[0, -Math.PI / 2, 0]} material={mats.labWall}><planeGeometry args={[58, 12]} /></mesh>
 
         {/* Giant backlit central mirror */}
         <group position={[0, 1.8, -2.35]}>
@@ -443,12 +443,12 @@ export const ElevatorMultiWorld: React.FC<{mats: ElevatorWorldMats; f: number}> 
 
   // Scene 5: Golden-Hour Comparison Split Finale (30s Metal Door vs 30s Mirror)
   const wBlink = W('finale', hi ? 'पलक' : 'blink');
-  const pBlink = pop(lf, wBlink, 0.85);
+  const pBlink = lf >= wBlink ? pop((lf - wBlink) / 10) : 0;
   return (
     <group>
-      <mesh material={mats.skyGold}><sphereGeometry args={[28, 24, 16]} /></mesh>
+      <mesh material={mats.skyGold}><sphereGeometry args={[34, 24, 16]} /></mesh>
       <mesh position={[0, -0.02, 0]} rotation={[-Math.PI / 2, 0, 0]} material={mats.rooftopFloor} receiveShadow>
-        <planeGeometry args={[32, 32]} />
+        <planeGeometry args={[58, 58]} />
       </mesh>
 
       {/* Left: Dull Metal Door 30s = Forever */}
