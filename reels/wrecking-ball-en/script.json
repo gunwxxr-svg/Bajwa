@@ -1,0 +1,83 @@
+{
+  "lang": "en",
+  "voice": "fish:0873499c22e24d13b074fa76d27562e5",
+  "fish_model": "s3-pro-free",
+  "speed": 1.15,
+  "lead": 0.14,
+  "outro": 0.70,
+  "gap": 0.09,
+  "lines": [
+    {
+      "text": "He hung a 730-ton steel ball inside the tallest skyscraper on Earth, and left it dangling like a wrecking ball.",
+      "say": "[serious] He hung a seven hundred thirty ton steel ball inside the tallest skyscraper on Earth... and left it dangling like a wrecking ball.",
+      "speed": 1.14,
+      "pause": 0.14
+    },
+    {
+      "text": "The city's chief inspector takes one look at the blueprint and laughs so hard he drops his pen.",
+      "say": "[laughs] The city's chief inspector takes one look at the blueprint... and laughs so hard he drops his pen.",
+      "speed": 1.15,
+      "pause": 0.10
+    },
+    {
+      "text": "We get typhoons here, kid. You just built a giant pendulum to knock your own tower down.",
+      "say": "[sarcastic] We get typhoons here, kid! You just built a giant pendulum to knock your own tower down.",
+      "speed": 1.14,
+      "pause": 0.10
+    },
+    {
+      "text": "The newspapers start calling it the Wrecking Ball Tower.",
+      "say": "The newspapers start calling it the Wrecking Ball Tower.",
+      "speed": 1.14,
+      "pause": 0.16
+    },
+    {
+      "text": "Every rival building in the city is poured solid with thick concrete, stiff as a frozen tree.",
+      "say": "[serious] Every rival building in the city is poured solid with thick concrete... stiff as a frozen tree.",
+      "speed": 1.15,
+      "pause": 0.12
+    },
+    {
+      "text": "Then the biggest typhoon in fifty years hits. At 80 miles an hour, street signs rip off.",
+      "say": "[intense] Then the biggest typhoon in fifty years hits. At eighty miles an hour, street signs rip off!",
+      "speed": 1.16,
+      "pause": 0.12
+    },
+    {
+      "text": "At 100, the rival towers start groaning like dying whales, windows popping out like champagne corks.",
+      "say": "[intense] At one hundred, the rival towers start groaning like dying whales... windows popping out like champagne corks!",
+      "speed": 1.16,
+      "pause": 0.14
+    },
+    {
+      "text": "At 130, the Wrecking Ball Tower bends sideways, and that giant gold ball finally wakes up.",
+      "say": "[excited] At one thirty, the Wrecking Ball Tower bends sideways... and that giant gold ball finally wakes up!",
+      "speed": 1.15,
+      "pause": 0.14
+    },
+    {
+      "text": "As the wind shoves the building right, the ball swings left, pulling the whole skyscraper back upright.",
+      "say": "[clear] As the wind shoves the building right, the ball swings left... pulling the whole skyscraper back upright!",
+      "speed": 1.15,
+      "pause": 0.14
+    },
+    {
+      "text": "Ever slammed the brakes in a car and leaned back to stay in your seat? That's all a 730-ton ball is doing.",
+      "say": "[curious] Ever slammed the brakes in a car and leaned back to stay in your seat? That's all a seven hundred thirty ton ball is doing!",
+      "speed": 1.16,
+      "pause": 0.22
+    },
+    {
+      "text": "The next morning, the city is buried in shattered glass.",
+      "say": "[whispers] The next morning... the city is buried in shattered glass.",
+      "speed": 1.06,
+      "pause": 0.18
+    },
+    {
+      "text": "And up on the 90th floor of the Wrecking Ball Tower, the chief inspector is staring at a cup of coffee on the table. Not a single ripple.",
+      "say": "[calm] And up on the ninetieth floor of the Wrecking Ball Tower, the chief inspector is staring at a cup of coffee on the table... Not a single ripple.",
+      "speed": 1.04,
+      "pause": 0.40
+    }
+  ]
+}
