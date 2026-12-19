@@ -24,9 +24,9 @@ export const TAKES: Take[] = [
     why: 'high-angle executive room sweeping onto young intern idea then whipping across to laughing board',
     keys: [
       K(R.boardroom, ['judge', 'prof', 'boss', 'teen'], 'FS', 34, 9, 50, {push: 1.06, settle: [0.06, 0.35]}),
-      K(T('boardroom', 'intern'), ['boss', 'teen'], 'MS', 28, 5, 47, {move: 'arc', lead: 0.15, dur: 0.85, push: 1.05, pull: 1.16}),
-      K(T('boardroom', 'mirrors'), 'teen', 'MCU', 54, 4, 46, {move: 'dolly', lead: 0.15, dur: 0.65, push: 1.06, pull: 1.14}),
-      K(T('boardroom', 'laughed'), 'judge', 'MS', -68, 5, 48, {move: 'whip', lead: 0.12, dur: 0.35, push: 1.05, pull: 1.2}),
+      K(T('boardroom', 'intern'), ['boss', 'teen'], 'FS', 28, 5, 48, {move: 'arc', lead: 0.15, dur: 0.85, push: 1.05}),
+      K(T('boardroom', 'mirrors'), 'teen', 'MS', 54, 4, 46, {move: 'dolly', lead: 0.15, dur: 0.65, push: 1.06}),
+      K(T('boardroom', 'laughed'), 'judge', 'FS', -68, 5, 48, {move: 'whip', lead: 0.12, dur: 0.35, push: 1.04}),
     ],
   },
   {
@@ -34,8 +34,8 @@ export const TAKES: Take[] = [
     why: 'sweeping past glowing lobby mirrors and flipping Week 1 -> Month 1 thank-you sign',
     keys: [
       K(R.mirrors_install, ['woman', 'boss', 'youngman'], 'FS', -34, 5, 50, {push: 1.06, settle: [0.06, 0.35]}),
-      K(T('mirrors_install', 'week'), ['boss', 'prop:mirrorR'], 'MS', 24, 6, 48, {move: 'arc', lead: 0.15, dur: 0.9, arc: -18, push: 1.05, pull: 1.16}),
-      K(T('mirrors_install', 'month'), ['boss', 'woman', 'youngman'], 'MS', -14, 5, 47, {move: 'arc', lead: 0.15, dur: 0.85, push: 1.06, pull: 1.1}),
+      K(T('mirrors_install', 'week'), ['boss', 'prop:mirrorR'], 'FS', 24, 6, 48, {move: 'arc', lead: 0.15, dur: 0.9, arc: -18, push: 1.05}),
+      K(T('mirrors_install', 'month'), ['boss', 'woman', 'youngman'], 'MS', -14, 5, 47, {move: 'arc', lead: 0.15, dur: 0.85, push: 1.06}),
     ],
   },
   {
@@ -43,8 +43,8 @@ export const TAKES: Take[] = [
     why: '360-style perception lab arc around glowing mirror as people fix hair and sneak glances',
     keys: [
       K(R.psychology, ['youngwoman', 'teen', 'youngman'], 'FS', -30, 6, 49, {push: 1.06, settle: [0.06, 0.35]}),
-      K(T('psychology', 'mirror'), ['teen', 'prop:vanity'], 'MS', 26, 6, 48, {move: 'arc', lead: 0.15, dur: 1.0, arc: -18, push: 1.05, pull: 1.16}),
-      K(T('psychology', 'sneak'), ['youngwoman', 'youngman'], 'MS', -12, 4, 46, {move: 'dolly', lead: 0.15, dur: 0.75, push: 1.07, pull: 1.1}),
+      K(T('psychology', 'mirror'), ['teen', 'prop:vanity'], 'FS', 26, 6, 48, {move: 'arc', lead: 0.15, dur: 1.0, arc: -18, push: 1.05}),
+      K(T('psychology', 'sneak'), ['youngwoman', 'youngman'], 'MS', -12, 4, 46, {move: 'dolly', lead: 0.15, dur: 0.75, push: 1.07}),
     ],
   },
   {
