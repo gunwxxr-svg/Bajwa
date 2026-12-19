@@ -1,0 +1,107 @@
+{
+  "lang": "en",
+  "voice": "fish:0873499c22e24d13b074fa76d27562e5",
+  "fish_model": "s3-pro-free",
+  "speed": 1.24,
+  "lead": 0.06,
+  "outro": 0.14,
+  "gap": 0.06,
+  "lines": [
+    {
+      "text": "Every night at exactly 11:11, a man closes the only road into his village for 7 seconds.",
+      "say": "[serious] Every night at exactly eleven eleven, a man closes the only road into his village for seven seconds.",
+      "speed": 1.22,
+      "pause": 0.07
+    },
+    {
+      "text": "No cars. No exceptions.",
+      "say": "[serious] No cars. No exceptions.",
+      "speed": 1.18,
+      "pause": 0.07
+    },
+    {
+      "text": "He stands in the middle of the road, raises both hands, counts to seven, then walks away like nothing happened.",
+      "say": "He stands in the middle of the road, raises both hands, counts to seven... then walks away like nothing happened.",
+      "speed": 1.24,
+      "pause": 0.08
+    },
+    {
+      "text": "So the police chief drives out to confront him. Are you crazy? What if someone needs an ambulance?",
+      "say": "[angry] So the police chief drives out to confront him. Are you crazy? What if someone needs an ambulance?",
+      "speed": 1.24,
+      "pause": 0.07
+    },
+    {
+      "text": "The man just smiles and says, You'll understand one day.",
+      "say": "[calm] The man just smiles and says... You'll understand one day.",
+      "speed": 1.18,
+      "pause": 0.09
+    },
+    {
+      "text": "The next night, he does it again. So they put up warning signs, then cameras, then send two police officers to watch him.",
+      "say": "The next night, he does it again. So they put up warning signs, then cameras, then send two police officers to watch him.",
+      "speed": 1.26,
+      "pause": 0.07
+    },
+    {
+      "text": "By Thursday, even the officers are helping him count.",
+      "say": "[curious] By Thursday... even the officers are helping him count.",
+      "speed": 1.22,
+      "pause": 0.09
+    },
+    {
+      "text": "The village is furious. So the mayor fires him and orders the road to stay open forever.",
+      "say": "[intense] The village is furious. So the mayor fires him and orders the road to stay open forever!",
+      "speed": 1.24,
+      "pause": 0.10
+    },
+    {
+      "text": "That night, a storm hits the mountains. A bus full of passengers is heading straight toward the village.",
+      "say": "[intense] That night, a storm hits the mountains. A bus full of passengers is heading straight toward the village.",
+      "speed": 1.25,
+      "pause": 0.07
+    },
+    {
+      "text": "The driver sees the road is completely clear. But just before the final turn, he notices something strange. Every animal is running away from the mountain.",
+      "say": "[curious] The driver sees the road is completely clear. But just before the final turn, he notices something strange... Every animal is running away from the mountain.",
+      "speed": 1.25,
+      "pause": 0.09
+    },
+    {
+      "text": "Then he sees the man standing in the middle of the road. No signs. No police. Just seven fingers raised. The driver slams the brakes.",
+      "say": "[excited] Then he sees the man standing in the middle of the road! No signs. No police. Just seven fingers raised. The driver slams the brakes!",
+      "speed": 1.24,
+      "pause": 0.12
+    },
+    {
+      "text": "Seven seconds later... The entire mountain collapses. Rocks bury the road. The bus stops just inches away.",
+      "say": "[intense] Seven seconds later... The entire mountain collapses! Rocks bury the road. The bus stops just inches away.",
+      "speed": 1.22,
+      "pause": 0.12
+    },
+    {
+      "text": "Everyone looks at the man. But the police chief notices something even stranger. His watch says 11:11. Then he looks at the road behind them. There are fresh tire marks.",
+      "say": "[curious] Everyone looks at the man. But the police chief notices something even stranger. His watch says eleven eleven. Then he looks at the road behind them... There are fresh tire marks.",
+      "speed": 1.24,
+      "pause": 0.10
+    },
+    {
+      "text": "The man had been closing the road every night because a tiny crack in the mountain was growing. Every night, he checked whether the ground was shaking. And those seven seconds were the only time he could hear the mountain moving without traffic.",
+      "say": "The man had been closing the road every night because a tiny crack in the mountain was growing. Every night, he checked whether the ground was shaking. And those seven seconds were the only time he could hear the mountain moving without traffic.",
+      "speed": 1.26,
+      "pause": 0.10
+    },
+    {
+      "text": "But here's the strangest part. When they finally look at the security camera footage... The man isn't standing in the road. He's standing beside it. And the road is moving.",
+      "say": "[whispers] But here's the strangest part. When they finally look at the security camera footage... The man isn't standing in the road. He's standing beside it... And the road is moving.",
+      "speed": 1.20,
+      "pause": 0.10
+    },
+    {
+      "text": "Because the mountain had already started sliding. The only person who knew the road was disappearing... Was the man everyone wanted to remove from it. And that's why,",
+      "say": "[serious] Because the mountain had already started sliding. The only person who knew the road was disappearing... Was the man everyone wanted to remove from it. And that's why...",
+      "speed": 1.20,
+      "pause": 0.04
+    }
+  ]
+}
