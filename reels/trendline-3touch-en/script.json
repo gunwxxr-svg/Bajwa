@@ -1,0 +1,31 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "speed": 1.12,
+  "lead": 0.16,
+  "outro": 0.45,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "Does your Trendline break every single time? That means you are making this one mistake.",
+      "say": "[serious] Does your Trendline break every single time? That means you are making this one mistake.",
+      "pause": 0.2
+    },
+    {
+      "text": "Most traders just connect two points and draw a line. But a real Trendline is one that price touches at least three times. Anyone can draw a line through two points.",
+      "say": "[excited] Most traders just connect two points and draw a line. [confident] But a real Trendline is one that price touches at least three times. Anyone can draw a line through two points.",
+      "pause": 0.22
+    },
+    {
+      "text": "The first touch draws the line, the second confirms it, and the third touch gives you the entry. Even then, wait for the candle to close. Breaking a line with just a wick is never a real Breakout.",
+      "say": "[confident] The first touch draws the line, the second confirms it, and the third touch gives you the entry. [serious] Even then, wait for the candle to close. Breaking a line with just a wick is never a real Breakout.",
+      "pause": 0.22
+    },
+    {
+      "text": "Understand this one rule and you will save yourself from tons of bad entries. Follow Reversal King right now for daily trading rules.",
+      "say": "[excited] Understand this one rule and you will save yourself from tons of bad entries. Follow Reversal King right now for daily trading rules!",
+      "pause": 0.35
+    }
+  ]
+}
