@@ -49,7 +49,7 @@ export const TAKES: Take[] = [
     why: 'vast storm canyon drone vista showing bus curving past pine forest & deer fleeing cliff',
     keys: [
       K(R.storm_bus, ['prop:bus', 'youngman'], 'WS', 34, 14, 54, {arc: -28, push: 1.06, settle: [0.06, 0.35]}),
-      K(T('storm_bus', 'जानवर'), ['youngman', 'prop:bus'], 'FS', -18, 6, 50, {move: 'dolly', lead: 0.15, dur: 0.85, push: 1.06}),
+      K(T('storm_bus', 'जानवर'), ['youngman', 'prop:bus'], 'WS', -12, 7, 54, {move: 'dolly', lead: 0.15, dur: 0.85, push: 1.04}),
     ],
   },
   {
