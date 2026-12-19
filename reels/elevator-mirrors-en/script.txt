@@ -1,0 +1,5 @@
+[lobby_wait] Tenants in a brand-new skyscraper threatened to move out because the elevators were too slow, and the owner fixed it without touching a single wire.
+[boardroom] Engineers quoted him millions to rip out the shafts and install faster motors. He didn't have the money, and his biggest clients were already packing their boxes. Then a young intern walked in and said, Just hang mirrors next to the doors. The board laughed him out of the room. What's a mirror going to do, pull the cables faster?
+[mirrors_install] Out of options, the owner caved and lined every lobby with giant mirrors, bracing for the complaints to get even worse. A week goes by. Nothing. A month later, tenants are actually thanking him for finally upgrading the elevators.
+[psychology] You see, the elevators never got a single second faster. People didn't actually hate waiting, they hated having nothing to do while waiting. Put a mirror in front of them, and they fix their hair, check their outfit, or sneak a look at the person next to them.
+[finale] Thirty seconds of staring at a metal door feels like forever. Thirty seconds of staring at yourself disappears in a blink.
