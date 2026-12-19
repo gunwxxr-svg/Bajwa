@@ -1,0 +1,46 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "speed": 1.12,
+  "lead": 0.14,
+  "outro": 0.45,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "If your business is not online, you are handing your customers to competitors every single day.",
+      "say": "[serious] If your business is not online, you are handing your customers to competitors every single day!",
+      "pause": 0.2
+    },
+    {
+      "text": "People search on their phone before they ever step inside a store. With no Website, no social presence, and no ads running, how will they find you?",
+      "say": "[excited] People search on their phone before they ever step inside a store! With no Website, no social presence, and no ads running, how will they find you?",
+      "pause": 0.2
+    },
+    {
+      "text": "And big agencies charge so much money that small businesses stay stuck just thinking about it.",
+      "say": "[sighs] And big agencies charge so much money that small businesses stay stuck just thinking about it.",
+      "pause": 0.22
+    },
+    {
+      "text": "That is why we built everything under one roof at the lowest price. A sleek Website that runs fast on mobile.",
+      "say": "[confident] That is why we built everything under one roof at the lowest price! [excited] A sleek Website that runs fast on mobile!",
+      "pause": 0.2
+    },
+    {
+      "text": "Custom Game development tailored exactly to your idea and audience.",
+      "say": "[excited] Custom Game development tailored exactly to your idea and audience!",
+      "pause": 0.2
+    },
+    {
+      "text": "Meta Ads on Facebook and Instagram that reach real buyers directly. Plus full Social Media handling, reels, posts, and designs. Zero compromise on quality, straight inside your budget.",
+      "say": "[confident] Meta Ads on Facebook and Instagram that reach real buyers directly! Plus full Social Media handling, reels, posts, and designs. [calm] Zero compromise on quality, straight inside your budget!",
+      "pause": 0.22
+    },
+    {
+      "text": "Ready to take your business online? Comment Website right now, or message the number in the description! The first ten clients get a special discount. Follow us to level up your business!",
+      "say": "[excited] Ready to take your business online? Comment Website right now, or message the number in the description! The first ten clients get a special discount. [confident] Follow us to level up your business!",
+      "pause": 0.35
+    }
+  ]
+}
