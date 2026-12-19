@@ -1,0 +1,41 @@
+{
+  "lang": "hi",
+  "voice": "fish:0de8162a9e384545a0106046b57488a7",
+  "fish_model": "s3-pro-free",
+  "speed": 1.14,
+  "lead": 0.12,
+  "outro": 0.45,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "Market खुलते ही आपने Trade ले लिया? तो आप trader नहीं, बड़े players का शिकार हो!",
+      "say": "[serious] Market खुलते ही आपने Trade ले लिया? [confident] तो आप trader नहीं, बड़े players का शिकार हो!",
+      "pause": 0.2
+    },
+    {
+      "text": "सुबह सवा नौ पर candles तेज़ भागती हैं, और आपको लगता है मौका निकल जाएगा। बस यहीं FOMO जीत जाता है! पर असली सच ये है कि पहले पंद्रह मिनट में बड़े players आपके Stoploss hunt करते हैं, और सबसे ज़्यादा fake moves वहीं होते हैं।",
+      "say": "[excited] सुबह सवा नौ पर candles तेज़ भागती हैं, और आपको लगता है मौका निकल जाएगा। बस यहीं FOMO जीत जाता है! [serious] पर असली सच ये है कि पहले पंद्रह मिनट में बड़े players आपके Stoploss hunt करते हैं, और सबसे ज़्यादा fake moves वहीं होते हैं।",
+      "pause": 0.22
+    },
+    {
+      "text": "इसलिए ये करो। पहले पंद्रह मिनट सिर्फ़ देखो, Trade मत लो! उस candle का high और low mark करो।",
+      "say": "[confident] इसलिए ये करो! पहले पंद्रह मिनट सिर्फ़ देखो, Trade मत लो! उस candle का high और low mark करो।",
+      "pause": 0.22
+    },
+    {
+      "text": "अब अगर price high के ऊपर close होता है और retest पर hold करता है, तो वो strong buy signal बन सकता है।",
+      "say": "[excited] अब अगर price high के ऊपर close होता है और retest पर hold करता है, तो वो strong buy signal बन सकता है!",
+      "pause": 0.2
+    },
+    {
+      "text": "और अगर low के नीचे close होकर वापस नहीं आता, तो sell side देखो। Stoploss हमेशा उस candle के दूसरे end पर रखो!",
+      "say": "[calm] और अगर low के नीचे close होकर वापस नहीं आता, तो sell side देखो। [confident] Stoploss हमेशा उस candle के दूसरे end पर रखो!",
+      "pause": 0.22
+    },
+    {
+      "text": "तुम पहले पंद्रह मिनट में Trade लेते हो? Comment में हाँ या ना लिखो! कल live Bank Nifty example के लिए Reversal King को अभी follow और save कर लो!",
+      "say": "[excited] तुम पहले पंद्रह मिनट में Trade लेते हो? Comment में हाँ या ना लिखो! [confident] कल live Bank Nifty example के लिए Reversal King को अभी follow और save कर लो!",
+      "pause": 0.35
+    }
+  ]
+}

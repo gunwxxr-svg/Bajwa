@@ -1,0 +1,41 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "speed": 1.12,
+  "lead": 0.12,
+  "outro": 0.45,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "Jumping into a trade the second the market opens? Then you are not a trader, you are the victim!",
+      "say": "[serious] Jumping into a trade the second the market opens? [confident] Then you are not a trader, you are the victim!",
+      "pause": 0.2
+    },
+    {
+      "text": "At the opening bell, candles whip wildly, and your brain screams you will miss the move. That is pure FOMO! The truth is, big players hunt retail stoplosses in the first fifteen minutes, causing endless fakeouts.",
+      "say": "[excited] At the opening bell, candles whip wildly, and your brain screams you will miss the move! That is pure FOMO! [serious] The truth is, big players hunt retail stoplosses in the first fifteen minutes, causing endless fakeouts.",
+      "pause": 0.22
+    },
+    {
+      "text": "So follow this one rule. Do not trade the first fifteen minutes, just watch! Then mark the exact high and low of that candle.",
+      "say": "[confident] So follow this one rule. Do not trade the first fifteen minutes, just watch! Then mark the exact high and low of that candle.",
+      "pause": 0.22
+    },
+    {
+      "text": "If price closes above the high and holds on the retest, that can form a clean buy setup.",
+      "say": "[excited] If price closes above the high and holds on the retest, that can form a clean buy setup!",
+      "pause": 0.2
+    },
+    {
+      "text": "If price breaks below the low and rejects back down, look for sells. Keep your Stoploss at the opposite end of that opening candle!",
+      "say": "[calm] If price breaks below the low and rejects back down, look for sells. [confident] Keep your Stoploss at the opposite end of that opening candle!",
+      "pause": 0.22
+    },
+    {
+      "text": "Do you trade the first fifteen minutes? Drop yes or no in the comment! Save this video and follow Reversal King for tomorrow live Bank Nifty example!",
+      "say": "[excited] Do you trade the first fifteen minutes? Drop yes or no in the comment! [confident] Save this video and follow Reversal King for tomorrow live Bank Nifty example!",
+      "pause": 0.35
+    }
+  ]
+}
