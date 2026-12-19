@@ -1,0 +1,36 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "speed": 1.12,
+  "lead": 0.16,
+  "outro": 0.45,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "If you keep taking losses in trading again and again, it isn't the market's fault... the mistake is one habit that ninety percent of traders repeat.",
+      "say": "[serious] If you keep taking losses in trading again and again, it isn't the market's fault... [confident] the mistake is one habit that ninety percent of traders repeat.",
+      "pause": 0.2
+    },
+    {
+      "text": "What do you do? The candle turns green, and you hit buy. And the second you buy, the market flips! Right? That means you are taking a late entry. You are chasing the crowd, and the crowd always gets trapped last.",
+      "say": "[excited] What do you do? The candle turns green, and you hit buy. And the second you buy, the market flips! Right? [serious] That means you are taking a late entry. You are chasing the crowd, and the crowd always gets trapped last.",
+      "pause": 0.22
+    },
+    {
+      "text": "Where do big players actually enter? At strong Support and Resistance, right where retail traders panic. Look here, when price touches strong Support and prints a Reversal candle, that is the real opportunity. And when Fibonacci 0.618 aligns with Support, your probability jumps even higher.",
+      "say": "[confident] Where do big players actually enter? At strong Support and Resistance, right where retail traders panic. Look here, when price touches strong Support and prints a Reversal candle, that is the real opportunity. [excited] And when Fibonacci 0.618 aligns with Support, your probability jumps even higher!",
+      "pause": 0.22
+    },
+    {
+      "text": "Just remember three simple rules: One, never trade without a Stoploss. Two, wait for a clear Confirmation candle at your level. Three, risk only one to two percent of your capital per trade.",
+      "say": "[serious] Just remember three simple rules: One, never trade without a Stoploss. Two, wait for a clear Confirmation candle at your level. Three, risk only one to two percent of your capital per trade.",
+      "pause": 0.22
+    },
+    {
+      "text": "Master this strategy and you are already one step ahead of the crowd. Follow Reversal King right now for daily Bank Nifty levels, because tomorrow's setup starts today!",
+      "say": "[confident] Master this strategy and you are already one step ahead of the crowd. [excited] Follow Reversal King right now for daily Bank Nifty levels, because tomorrow's setup starts today!",
+      "pause": 0.35
+    }
+  ]
+}
