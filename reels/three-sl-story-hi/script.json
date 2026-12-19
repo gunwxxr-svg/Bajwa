@@ -1,0 +1,36 @@
+{
+  "lang": "hi",
+  "voice": "fish:0de8162a9e384545a0106046b57488a7",
+  "fish_model": "s3-pro-free",
+  "speed": 1.15,
+  "lead": 0.12,
+  "outro": 0.42,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "एक दिन में तीन Stoploss hit हुए! मुझे लगा market मेरे खिलाफ है... पर असली वजह कुछ और थी।",
+      "say": "[serious] एक दिन में तीन Stoploss hit हुए! मुझे लगा market मेरे खिलाफ है... [confident] पर असली वजह कुछ और थी!",
+      "pause": 0.2
+    },
+    {
+      "text": "तीनों Trade में एक बात common थी: मैंने entry candle के बीच में ली थी, confirmation का wait नहीं किया! मुझे जल्दी थी, क्योंकि मुझे मौका छूटने का डर था।",
+      "say": "[nervous] तीनों Trade में एक बात common थी: मैंने entry candle के बीच में ली थी, confirmation का wait नहीं किया! [sighs] मुझे जल्दी थी, क्योंकि मुझे मौका छूटने का डर था।",
+      "pause": 0.22
+    },
+    {
+      "text": "तब से मैं एक rule follow करता हूँ: level पर पहुँचने के बाद candle close होने का wait!",
+      "say": "[confident] तब से मैं एक rule follow करता हूँ: level पर पहुँचने के बाद candle close होने का wait!",
+      "pause": 0.2
+    },
+    {
+      "text": "Close के बाद ही entry! इस एक change से मेरी गलत entries बहुत कम हो गई।",
+      "say": "[excited] Close के बाद ही entry! [calm] इस एक change से मेरी गलत entries बहुत कम हो गई।",
+      "pause": 0.22
+    },
+    {
+      "text": "आप भी अपनी last तीन losing trades देखो! क्या entry जल्दी ली थी? Comment में बताओ! ऐसे real सबक रोज़ के लिए Reversal King को follow करो!",
+      "say": "[excited] आप भी अपनी last तीन losing trades देखो! क्या entry जल्दी ली थी? Comment में बताओ! [confident] ऐसे real सबक रोज़ के लिए Reversal King को follow करो!",
+      "pause": 0.35
+    }
+  ]
+}

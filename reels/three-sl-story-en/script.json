@@ -1,0 +1,36 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "speed": 1.12,
+  "lead": 0.12,
+  "outro": 0.42,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "I hit three stoplosses in a single day. I blamed the market... until I saw the real mistake.",
+      "say": "[serious] I hit three stoplosses in a single day! I blamed the market... [confident] until I saw the real mistake!",
+      "pause": 0.2
+    },
+    {
+      "text": "Every single loss had one thing in common: I jumped in mid-candle without waiting for confirmation! I rushed in because I feared missing the move.",
+      "say": "[nervous] Every single loss had one thing in common: I jumped in mid-candle without waiting for confirmation! [sighs] I rushed in because I feared missing the move.",
+      "pause": 0.22
+    },
+    {
+      "text": "Since then I follow one simple rule: once price hits my level, wait for the candle to close!",
+      "say": "[confident] Since then I follow one simple rule: once price hits my level, wait for the candle to close!",
+      "pause": 0.2
+    },
+    {
+      "text": "Only take the entry after the close! That one shift slashed my bad trades overnight.",
+      "say": "[excited] Only take the entry after the close! [calm] That one shift slashed my bad trades overnight.",
+      "pause": 0.22
+    },
+    {
+      "text": "Check your last three losing trades right now. Did you enter too early? Tell me in the comment! Follow Reversal King for real trading lessons every day!",
+      "say": "[excited] Check your last three losing trades right now! Did you enter too early? Tell me in the comment! [confident] Follow Reversal King for real trading lessons every day!",
+      "pause": 0.35
+    }
+  ]
+}
