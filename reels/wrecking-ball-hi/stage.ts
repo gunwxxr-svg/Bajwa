@@ -79,7 +79,7 @@ export function stage(f: number): Stage {
       ]),
     });
   } else if (s.name === 'rivals') {
-    const wStiff = W('rivals', 'सख्त');
+    const wStiff = W('rivals', 'कंक्रीट');
     P.push({
       who: 'teen',
       p: [2.0, 0, 1.7],
