@@ -1,0 +1,31 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "speed": 1.12,
+  "lead": 0.16,
+  "outro": 0.45,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "Between the ten percent who make money in the market and the ninety percent who lose, there is only one difference.",
+      "say": "[serious] Between the ten percent who make money in the market and the ninety percent who lose, there is only one difference.",
+      "pause": 0.2
+    },
+    {
+      "text": "Losers think first about how much they can win. Winners think first about how much they can lose.",
+      "say": "[excited] Losers think first about how much they can win. [confident] Winners think first about how much they can lose.",
+      "pause": 0.22
+    },
+    {
+      "text": "Before every trade, ask one question: if this trade goes wrong, how big is my loss? If that answer scares you, shrink your position size. Your remaining capital is what keeps you alive tomorrow.",
+      "say": "[serious] Before every trade, ask one question: if this trade goes wrong, how big is my loss? [confident] If that answer scares you, shrink your position size. Your remaining capital is what keeps you alive tomorrow.",
+      "pause": 0.22
+    },
+    {
+      "text": "If this lesson hit home, save this video right now and follow Reversal King. I will share the real truth every single day, with zero fake promises.",
+      "say": "[excited] If this lesson hit home, save this video right now and follow Reversal King. I will share the real truth every single day, with zero fake promises!",
+      "pause": 0.35
+    }
+  ]
+}
