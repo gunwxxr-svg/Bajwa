@@ -1,0 +1,41 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "speed": 1.08,
+  "lead": 0.16,
+  "outro": 0.45,
+  "gap": 0.14,
+  "lines": [
+    {
+      "text": "Took another trade right after a loss? That exact moment is where accounts go to zero.",
+      "say": "[serious] Took another trade right after a loss? [confident] That exact moment is where accounts go to zero!",
+      "pause": 0.22
+    },
+    {
+      "text": "Traders call it revenge trading. You take a hit, and your ego screams, I need to win it back right now!",
+      "say": "[tense] Traders call it revenge trading. [excited] You take a hit, and your ego screams... I need to win it back right now!",
+      "pause": 0.22
+    },
+    {
+      "text": "No setup. Double the size. Zero patience. And just like that, one small red trade wipes out weeks of discipline.",
+      "say": "[nervous] No setup. Double the size. Zero patience. [sighs] And just like that, one small red trade wipes out weeks of discipline.",
+      "pause": 0.26
+    },
+    {
+      "text": "Make one iron rule: hit two stoplosses in a day, and you shut the screen off. Trading is over for today.",
+      "say": "[confident] Make one iron rule: hit two stoplosses in a day, and you shut the screen off! Trading is over for today.",
+      "pause": 0.24
+    },
+    {
+      "text": "The market will open tomorrow, but if your capital is gone, you do not get another shot. Winners survive the bad days.",
+      "say": "[calm] The market will open tomorrow, but if your capital is gone, you do not get another shot. [confident] Winners survive the bad days.",
+      "pause": 0.24
+    },
+    {
+      "text": "If this has ever happened to you, comment TRUTH below! Follow Reversal King for real trading truths every single day!",
+      "say": "[excited] If this has ever happened to you, comment TRUTH below! [confident] Follow Reversal King for real trading truths every single day!",
+      "pause": 0.35
+    }
+  ]
+}

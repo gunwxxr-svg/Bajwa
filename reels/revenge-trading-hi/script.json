@@ -1,0 +1,41 @@
+{
+  "lang": "hi",
+  "voice": "fish:0de8162a9e384545a0106046b57488a7",
+  "fish_model": "s3-pro-free",
+  "speed": 1.12,
+  "lead": 0.16,
+  "outro": 0.45,
+  "gap": 0.14,
+  "lines": [
+    {
+      "text": "एक Loss के बाद आपने तुरंत एक और Trade लिया? बस यहीं से Account का अंत शुरू होता है।",
+      "say": "[serious] एक Loss के बाद आपने तुरंत एक और Trade लिया? [confident] बस यहीं से Account का अंत शुरू होता है!",
+      "pause": 0.22
+    },
+    {
+      "text": "इसे कहते हैं Revenge Trading। Loss होता है, तो दिमाग कहता है, अभी वापस निकाल लूँगा!",
+      "say": "[tense] इसे कहते हैं Revenge Trading। [excited] Loss होता है, तो दिमाग कहता है... अभी वापस निकाल लूँगा!",
+      "pause": 0.22
+    },
+    {
+      "text": "आप बिना Setup के, Double Quantity में Trade कर देते हो... और फिर एक छोटा Loss, बड़ा नुकसान बन जाता है।",
+      "say": "[nervous] आप बिना Setup के, Double Quantity में Trade कर देते हो... [sighs] और फिर एक छोटा Loss, बड़ा नुकसान बन जाता है।",
+      "pause": 0.26
+    },
+    {
+      "text": "एक Rule बनाओ: एक दिन में दो Stoploss hit हुए, तो Screen बंद! उस दिन का Trading खत्म!",
+      "say": "[confident] एक Rule बनाओ: एक दिन में दो Stoploss hit हुए, तो Screen बंद! उस दिन का Trading खत्म!",
+      "pause": 0.24
+    },
+    {
+      "text": "Market कल भी खुलेगी, पर अगर Capital खत्म हो गई, तो मौका नहीं मिलेगा। जीतने वाले Trader का काम है, खराब दिन में कम से कम नुकसान करना।",
+      "say": "[calm] Market कल भी खुलेगी, पर अगर Capital खत्म हो गई, तो मौका नहीं मिलेगा। [confident] जीतने वाले Trader का काम है, खराब दिन में कम से कम नुकसान करना।",
+      "pause": 0.24
+    },
+    {
+      "text": "अगर ये आपके साथ हुआ है, तो Comment में सच लिखो! ऐसे सच रोज़ सुनने के लिए Reversal King को Follow करो!",
+      "say": "[excited] अगर ये आपके साथ हुआ है, तो Comment में सच लिखो! [confident] ऐसे सच रोज़ सुनने के लिए Reversal King को Follow करो!",
+      "pause": 0.35
+    }
+  ]
+}
