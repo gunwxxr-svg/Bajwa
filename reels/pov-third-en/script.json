@@ -1,0 +1,71 @@
+{
+  "lang": "en",
+  "voice": "fish:0873499c22e24d13b074fa76d27562e5",
+  "fish_model": "s3-pro-free",
+  "speed": 1.14,
+  "lead": 0.10,
+  "outro": 0.35,
+  "gap": 0.08,
+  "lines": [
+    {
+      "text": "One guy dropped a secret link in his group chat,",
+      "say": "[excited] One guy dropped a secret link in his group chat!",
+      "speed": 1.14,
+      "pause": 0.08
+    },
+    {
+      "text": "and wrote, Bro, say whatever's on your mind today, no names!",
+      "say": "[laughs] and wrote... Bro, say whatever's on your mind today, no names!",
+      "speed": 1.13,
+      "pause": 0.14
+    },
+    {
+      "text": "Friend one wrote, Bro, you honestly have a golden heart.",
+      "say": "[happy] Friend one wrote... Bro, you honestly have a golden heart!",
+      "speed": 1.10,
+      "pause": 0.12
+    },
+    {
+      "text": "Friend two wrote, Nice face bro, just fix your crazy habits!",
+      "say": "[sarcastic] Friend two wrote... Nice face bro, just fix your crazy habits!",
+      "speed": 1.12,
+      "pause": 0.14
+    },
+    {
+      "text": "Friend three wrote, Bro, tell your girlfriend I said hi!",
+      "say": "[laughs] And friend three wrote... Bro, tell your girlfriend I said hi!",
+      "speed": 1.10,
+      "pause": 0.18
+    },
+    {
+      "text": "Now he's staring at the group wondering, who the heck was number three?",
+      "say": "[curious] Now he's staring at the group wondering... who the heck was number three?!",
+      "speed": 1.08,
+      "pause": 0.18
+    },
+    {
+      "text": "Jokes aside, if you actually want to know what your friends really think about you, download the POV App!",
+      "say": "[excited] Jokes aside! If you actually want to know what your friends really think about you, download the P O V app!",
+      "speed": 1.14,
+      "pause": 0.12
+    },
+    {
+      "text": "Create your link, share it on Instagram and WhatsApp, and get anonymous messages from friends.",
+      "say": "Create your link, share it on Instagram and WhatsApp, and get anonymous messages from friends!",
+      "speed": 1.14,
+      "pause": 0.14
+    },
+    {
+      "text": "Oh, and warn your weak-hearted friends before dropping the link!",
+      "say": "[laughs] Oh, and warn your weak-hearted friends before dropping the link!",
+      "speed": 1.12,
+      "pause": 0.14
+    },
+    {
+      "text": "POV, now your friends' real thoughts are coming out! Download now!",
+      "say": "[excited] P O V! Now your friends' real thoughts are coming out! Download now!",
+      "speed": 1.10,
+      "pause": 0.20
+    }
+  ]
+}
