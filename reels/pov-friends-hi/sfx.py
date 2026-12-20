@@ -96,7 +96,7 @@ for shot_n, w, fn, db in [
     ('app_share', 'WhatsApp', make_ping, -13.5),
     ('app_share', 'Instagram', lambda: make_pop(720), -13.5),
     ('anon_inbox', 'मैसेज', lambda: make_chime((880.0, 1175.0)), -13.0),
-    ('twist', 'शक', make_pop(480), -13.0),
+    ('twist', 'शक', lambda: make_pop(480), -13.0),
     ('twist', 'उसी', make_boom, -10.5),
     ('cta_loop', 'डाउनलोड', lambda: make_chime((659.0, 880.0, 1047.0)), -13.5),
     ('cta_loop', 'भरोसा', make_boom, -12.5),

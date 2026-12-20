@@ -56,7 +56,7 @@ export const TAKES: Take[] = [
     why: 'high-angle reveal of secret senders dropping messages, dollying to buzzing inbox',
     keys: [
       K(R.anon_inbox, ['youngwoman', 'teen', 'gamer'], 'FS', -8, 8, 48, {push: 1.04, settle: [0.04, 0.26]}),
-      K(T('anon_inbox', 'मैसेज'), ['teen', 'prop:inbox'], 'MS', 6, 2, 46, {move: 'dolly', lead: 0.12, dur: 0.65, push: 1.05}),
+      K(T('anon_inbox', 'मैसेज'), ['youngwoman', 'teen', 'gamer', 'prop:inbox'], 'FS', 6, 3, 46, {move: 'dolly', lead: 0.12, dur: 0.65, push: 1.04}),
     ],
   },
   {
@@ -65,7 +65,7 @@ export const TAKES: Take[] = [
     keys: [
       K(R.twist, 'teen', 'MCU', -10, 1, 42, {push: 1.05, settle: [0.05, 0.25]}),
       K(T('twist', 'शक'), ['teen', 'gamer'], 'FS', 10, 3, 48, {move: 'pullpush', lead: 0.12, dur: 0.58, push: 1.04}),
-      K(T('twist', 'उसी'), 'gamer', 'CU', 6, -4, 40, {move: 'whip', lead: 0.10, dur: 0.30, push: 1.06}),
+      K(T('twist', 'उसी'), 'gamer', 'CU', 6, -1, 40, {move: 'whip', lead: 0.10, dur: 0.30, push: 1.03}),
     ],
   },
   {
@@ -73,7 +73,7 @@ export const TAKES: Take[] = [
     why: 'golden-hour celebratory CTA board pulling into chilling mirror-angle loop line',
     keys: [
       K(R.cta_loop, ['teen', 'youngman', 'prop:ctaboard'], 'FS', -10, 4, 48, {push: 1.04, settle: [0.05, 0.26]}),
-      K(T('cta_loop', 'लेकिन'), 'teen', 'MCU', -6, -3, 42, {move: 'dolly', lead: 0.12, dur: 0.62, push: 1.06}),
+      K(T('cta_loop', 'लेकिन'), 'teen', 'MCU', -6, 0, 42, {move: 'dolly', lead: 0.12, dur: 0.62, push: 1.03}),
     ],
   },
 ];
