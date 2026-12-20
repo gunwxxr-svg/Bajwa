@@ -73,10 +73,10 @@ export const TAKES: Take[] = [
   },
   {
     name: 'knockdown',
-    why: 'MS windup -> whip CU on instant knockdown -> shocked wide zoom-out FS of whole courtyard',
+    why: 'MS windup -> whip MCU on instant knockdown -> shocked wide zoom-out FS of whole courtyard',
     keys: [
       K(R.knockdown, ['rancher', 'man'], 'FS', -8, 3, 48, {push: 1.05, settle: [0.04, 0.22]}),
-      K(T('knockdown', 'गिर'), 'man', 'CU', 6, -1, 40, {move: 'whip', lead: 0.10, dur: 0.30, push: 1.03}),
+      K(T('knockdown', 'गिर'), 'man', 'MCU', 4, 0, 44, {move: 'whip', lead: 0.10, dur: 0.30, push: 1.02, track: 4}),
       K(T('knockdown', 'हैरान'), ['youngwoman', 'rancher', 'prof', 'man'], 'FS', 0, 7, 50, {move: 'pullpush', lead: 0.12, dur: 0.72, push: 1.03}),
     ],
   },
@@ -85,7 +85,7 @@ export const TAKES: Take[] = [
     why: 'trainer MCU explanation -> zoom-out FS revealing giant illustrated WIDE BASE = STABLE physics board',
     keys: [
       K(R.diagram_wide, 'prof', 'MCU', -12, 1, 42, {push: 1.05, settle: [0.05, 0.25]}),
-      K(T('diagram_wide', 'संतुलन'), ['prof', 'prop:boardwide'], 'FS', 4, 3, 48, {move: 'pullpush', lead: 0.12, dur: 0.68, push: 1.04}),
+      K(T('diagram_wide', 'संतुलन'), ['prof', 'prop:boardwide', 'man'], 'FS', 4, 3, 48, {move: 'pullpush', lead: 0.12, dur: 0.68, push: 1.04}),
       K(T('diagram_wide', 'चौड़े'), ['prof', 'prop:boardwide', 'man'], 'FS', 10, 4, 50, {move: 'arc', lead: 0.12, dur: 0.70, push: 1.03}),
     ],
   },

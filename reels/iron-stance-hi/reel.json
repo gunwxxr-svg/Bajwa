@@ -4,6 +4,6 @@
   "look": "full",
   "voice": "fish:0de8162a9e384545a0106046b57488a7",
   "fish_model": "s3-pro-free",
-  "shards": 10,
+  "shards": 14,
   "workers": 2
 }
