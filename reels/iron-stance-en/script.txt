@@ -1,0 +1,11 @@
+[hook] This man could survive any punch. No matter how hard someone hit him, he never fell.
+[village] The strongest fighters in the village tried everything, but nobody could knock him down.
+[wrestler] So one day, they brought in the strongest wrestler in the kingdom. He trained for months, building his muscles until he could lift a horse.
+[punch1] When the big day arrived, the wrestler charged forward and punched the man straight in the chest. But the man didn't move.
+[punch2] The wrestler tried again, this time with all his strength. Still nothing. The crowd started calling the man immortal.
+[trainer] But an old trainer had been watching his feet, not his body. He stepped forward and asked the wrestler to try one more time.
+[together] This time, he told the man to stand with his feet together.
+[knockdown] The wrestler threw a punch. And the man fell instantly. Everyone was shocked. How could the same punch suddenly knock him down?
+[diagram_wide] You see, the secret was never his muscles. It was his balance. When your feet are spread apart, your body has a wider base of support, making it harder to push you over.
+[diagram_narrow] But when your feet are together, even a small force can move your center of gravity beyond your base.
+[sting] That's why the strongest man in the village couldn't knock him down... Until someone changed just one thing.

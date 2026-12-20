@@ -1,0 +1,77 @@
+{
+  "lang": "en",
+  "voice": "fish:536d3a5e000945adb7038665781a4aca",
+  "fish_model": "s3-pro-free",
+  "speed": 1.14,
+  "lead": 0.08,
+  "outro": 0.35,
+  "gap": 0.10,
+  "lines": [
+    {
+      "text": "This man could survive any punch. No matter how hard someone hit him, he never fell.",
+      "say": "[serious] This man could survive any punch. No matter how hard someone hit him... he never fell.",
+      "speed": 1.10,
+      "pause": 0.22
+    },
+    {
+      "text": "The strongest fighters in the village tried everything, but nobody could knock him down.",
+      "say": "[excited] The strongest fighters in the village tried everything, but nobody could knock him down!",
+      "speed": 1.16,
+      "pause": 0.18
+    },
+    {
+      "text": "So one day, they brought in the strongest wrestler in the kingdom. He trained for months, building his muscles until he could lift a horse.",
+      "say": "[dramatic] So one day, they brought in the strongest wrestler in the kingdom. He trained for months, building his muscles until he could lift a horse!",
+      "speed": 1.15,
+      "pause": 0.20
+    },
+    {
+      "text": "When the big day arrived, the wrestler charged forward and punched the man straight in the chest. But the man didn't move.",
+      "say": "[excited] When the big day arrived, the wrestler charged forward and punched the man straight in the chest! [calm] But the man didn't move.",
+      "speed": 1.14,
+      "pause": 0.22
+    },
+    {
+      "text": "The wrestler tried again, this time with all his strength. Still nothing. The crowd started calling the man immortal.",
+      "say": "[intense] The wrestler tried again, this time with all his strength! [surprised] Still nothing. The crowd started calling the man immortal!",
+      "speed": 1.14,
+      "pause": 0.24
+    },
+    {
+      "text": "But an old trainer had been watching his feet, not his body. He stepped forward and asked the wrestler to try one more time.",
+      "say": "[whispers] But an old trainer had been watching his feet, not his body. [calm] He stepped forward and asked the wrestler to try one more time.",
+      "speed": 1.08,
+      "pause": 0.20
+    },
+    {
+      "text": "This time, he told the man to stand with his feet together.",
+      "say": "[serious] This time, he told the man to stand with his feet together.",
+      "speed": 1.06,
+      "pause": 0.28
+    },
+    {
+      "text": "The wrestler threw a punch. And the man fell instantly. Everyone was shocked. How could the same punch suddenly knock him down?",
+      "say": "[excited] The wrestler threw a punch! [shocked] And the man fell instantly! Everyone was shocked. How could the same punch suddenly knock him down?",
+      "speed": 1.16,
+      "pause": 0.24
+    },
+    {
+      "text": "You see, the secret was never his muscles. It was his balance. When your feet are spread apart, your body has a wider base of support, making it harder to push you over.",
+      "say": "[confident] You see, the secret was never his muscles. It was his balance. When your feet are spread apart, your body has a wider base of support, making it harder to push you over.",
+      "speed": 1.12,
+      "pause": 0.20
+    },
+    {
+      "text": "But when your feet are together, even a small force can move your center of gravity beyond your base.",
+      "say": "[serious] But when your feet are together, even a small force can move your center of gravity beyond your base.",
+      "speed": 1.10,
+      "pause": 0.24
+    },
+    {
+      "text": "That's why the strongest man in the village couldn't knock him down... Until someone changed just one thing.",
+      "say": "[calm] That's why the strongest man in the village couldn't knock him down... [dramatic] until someone changed just one thing.",
+      "speed": 1.02,
+      "pause": 0.34
+    }
+  ]
+}
