@@ -1,0 +1,46 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "speed": 1.08,
+  "lead": 0.14,
+  "outro": 1,
+  "gap": 0.14,
+  "lines": [
+    {
+      "text": "The market has never beaten you. Not even once.",
+      "say": "[calm] [serious] The market has never beaten you... not even once.",
+      "pause": 0.28
+    },
+    {
+      "text": "Who beat you? The voice sitting inside your own head! Screaming, jump in right now before you miss it!",
+      "say": "[serious] Who beat you? The voice sitting inside your own head! [excited] Screaming, jump in right now before you miss it!",
+      "pause": 0.24
+    },
+    {
+      "text": "You have three enemies inside. First, Greed! Whispering hold longer, make more!",
+      "say": "[excited] You have three enemies inside! First... Greed! Whispering hold longer, make more!",
+      "pause": 0.22
+    },
+    {
+      "text": "Second, Fear! Forcing you to run away in tiny profits.",
+      "say": "[nervous] Second... Fear! Forcing you to run away in tiny profits.",
+      "pause": 0.22
+    },
+    {
+      "text": "Third, Ego! Refusing to accept that you can ever be wrong!",
+      "say": "[serious] Third... Ego! Refusing to accept that you can ever be wrong!",
+      "pause": 0.26
+    },
+    {
+      "text": "There is only one way to defeat them: write it down before every trade! Exact entry, exact stoploss, exact target. While the trade is live, only obey the page. Follow your plan, not your mind!",
+      "say": "[calm] There is only one way to defeat them: write it down before every trade! Exact entry, exact stoploss, exact target. [confident] While the trade is live, only obey the page. Follow your plan, not your mind!",
+      "pause": 0.26
+    },
+    {
+      "text": "The day you master your own mind, the market stops being your enemy. Tomorrow I will expose how ego destroys accounts. Follow Reversal King.",
+      "say": "[calm] The day you master your own mind, the market stops being your enemy. Tomorrow I will expose how ego destroys accounts. Follow Reversal King.",
+      "pause": 1
+    }
+  ]
+}
