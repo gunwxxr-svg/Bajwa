@@ -46,11 +46,11 @@ export const TAKES: Take[] = [
   },
   {
     name: 'cta',
-    why: 'MCU -> CU on comment -> pullpush FS reveal with both cheering on Reversal King',
+    why: 'MCU -> CU on Reversal King -> pullpush FS reveal with both cheering on comment question',
     keys: [
       K(R.cta, 'boss', 'MCU', 8, 2, 42, {push: 1.05, settle: [0.05, 0.3]}),
-      K(T('cta', 'comment'), 'boss', 'CU', 2, -4, 38, {move: 'dolly', lead: 0.12, dur: 0.6, push: 1.06}),
-      K(T('cta', 'Reversal'), ['gamer', 'boss'], 'FS', 10, 7, 48, {move: 'pullpush', bump: 0.25, lead: 0.15, dur: 0.85, push: 1.04}),
+      K(R.cta + 2.0, 'boss', 'CU', 2, -4, 38, {move: 'dolly', lead: 0.12, dur: 0.55, push: 1.06}),
+      K(R.cta + 3.8, ['gamer', 'boss'], 'FS', 8, 5, 48, {move: 'dolly', lead: 0.14, dur: 0.72, push: 1.04}),
     ],
   },
 ];
@@ -58,7 +58,7 @@ export const TAKES: Take[] = [
 export const KICKS: Kick[] = [
   {t: T('reversal', 'doubled'), a: 1.0, z: 0.025},
   {t: T('truth', 'winner'), a: 0.85, z: 0.02},
-  {t: T('cta', 'Reversal'), a: 1.0, z: 0.025},
+  {t: R.cta + 3.8, a: 1.0, z: 0.025},
 ];
 
 export const WHIPS: Whip[] = [];
@@ -66,5 +66,5 @@ export const WHIPS: Whip[] = [];
 export const FLASHES: Flash[] = [
   {t: T('reversal', 'doubled'), a: 0.28},
   {t: T('truth', 'winner'), a: 0.22},
-  {t: T('cta', 'Reversal'), a: 0.28},
+  {t: R.cta + 3.8, a: 0.28},
 ];

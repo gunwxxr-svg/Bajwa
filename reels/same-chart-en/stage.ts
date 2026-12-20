@@ -44,9 +44,7 @@ export function stage(f: number): Stage {
       break;
     }
     case 'cta': {
-      const k1 = Math.max(14, W('cta', 'comment'));
-      const k2 = Math.max(k1 + 16, W('cta', 'Reversal'));
-      P.push({who: 'boss', p: [0.75, 0, -49.85], talk: true, ...seq(lf, [[0, 'present', 'proud'], [k1, 'proud', 'happy'], [k2, 'eureka', 'grin']]), gaze: 'cam'});
+      P.push({who: 'boss', p: [0.75, 0, -49.85], talk: true, ...seq(lf, [[0, 'present', 'proud'], [60, 'proud', 'happy'], [114, 'eureka', 'grin']]), gaze: 'cam'});
       P.push({who: 'gamer', p: [-0.95, 0, -50.05], act: 'cheer', expr: 'happy', gaze: [0.75, 1.2, -49.85]});
       break;
     }
