@@ -1,0 +1,41 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "speed": 1.14,
+  "lead": 0.12,
+  "outro": 0.42,
+  "gap": 0.12,
+  "lines": [
+    {
+      "text": "Same chart. Same entry. One trader made five thousand, the other lost five thousand. And both had the exact right analysis! Want the difference? Stay till the end.",
+      "say": "[serious] Same chart. Same entry. One trader made five thousand, the other lost five thousand! [excited] And both had the exact right analysis! Want the difference? Stay till the end!",
+      "pause": 0.2
+    },
+    {
+      "text": "The first trader planned where to exit before clicking buy. The second trader only dreamed about how much money he would make.",
+      "say": "[calm] The first trader planned where to exit before clicking buy. The second trader only dreamed about how much money he would make.",
+      "pause": 0.2
+    },
+    {
+      "text": "Price flipped! The first trader took his small stop loss quietly and shut the screen. The second removed his stop loss yelling it will bounce! It never did. He doubled his size for revenge, wiping out an entire week in one day!",
+      "say": "[tense] Price flipped! The first trader took his small stop loss quietly and shut the screen. [excited] The second removed his stop loss yelling it will bounce! It never did. [sighs] He doubled his size for revenge, wiping out an entire week in one day!",
+      "pause": 0.22
+    },
+    {
+      "text": "The real edge is never who predicts better. It is how you react when you are wrong. A winner accepts the loss first. A loser fights it.",
+      "say": "[confident] The real edge is never who predicts better. It is how you react when you are wrong. A winner accepts the loss first. A loser fights it.",
+      "pause": 0.22
+    },
+    {
+      "text": "Before your next trade, write on paper: I can be wrong here, and my max loss is this amount. If writing that makes you scared, skip the trade!",
+      "say": "[calm] Before your next trade, write on paper: I can be wrong here, and my max loss is this amount. [serious] If writing that makes you scared, skip the trade!",
+      "pause": 0.2
+    },
+    {
+      "text": "Want harsh trading truths every day? Follow Reversal King right now! And tell me in the comment, are you trader one or trader two?",
+      "say": "[excited] Want harsh trading truths every day? Follow Reversal King right now! [confident] And tell me in the comment, are you trader one or trader two?",
+      "pause": 0.35
+    }
+  ]
+}
