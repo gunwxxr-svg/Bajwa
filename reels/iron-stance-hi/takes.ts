@@ -24,8 +24,8 @@ export const TAKES: Take[] = [
     name: 'village',
     why: 'arc across defeated fighters -> wide zoom-out FS revealing whole astonished village ring',
     keys: [
-      K(R.village, ['shopper2', 'man'], 'FS', -14, 4, 48, {arc: 14, push: 1.05, settle: [0.05, 0.26]}),
-      K(T('village', 'हिला'), ['youngwoman', 'shopper2', 'man', 'cop', 'kid'], 'FS', 6, 8, 50, {move: 'pullpush', lead: 0.12, dur: 0.72, push: 1.03}),
+      K(R.village, ['shopper2', 'man'], 'FS', 0, 4, 46, {arc: 6, push: 1.05, settle: [0.05, 0.26]}),
+      K(T('village', 'हिला'), ['youngwoman', 'shopper2', 'man', 'cop', 'kid'], 'FS', 4, 8, 50, {move: 'pullpush', lead: 0.12, dur: 0.72, push: 1.03}),
     ],
   },
   {
@@ -49,7 +49,7 @@ export const TAKES: Take[] = [
     name: 'punch2',
     why: 'sweeping high-angle arena -> dolly push-in on immortal hero -> big crowd zoom-out FS',
     keys: [
-      K(R.punch2, ['rancher', 'man'], 'FS', 12, 8, 48, {push: 1.05, settle: [0.05, 0.25]}),
+      K(R.punch2, ['youngwoman', 'rancher', 'man', 'youngman'], 'FS', 8, 8, 50, {push: 1.05, settle: [0.05, 0.25]}),
       K(T('punch2', 'कुछ'), 'man', 'MCU', -6, -3, 42, {move: 'dolly', lead: 0.12, dur: 0.56, push: 1.05}),
       K(T('punch2', 'अमर'), ['youngwoman', 'rancher', 'man', 'youngman'], 'FS', 0, 6, 50, {move: 'pullpush', lead: 0.12, dur: 0.70, push: 1.04}),
     ],
@@ -93,8 +93,8 @@ export const TAKES: Take[] = [
     name: 'diagram_narrow',
     why: 'tight board contrast -> zoom-out FS sweeping across swaying man & red NARROW BASE tip-over diagram',
     keys: [
-      K(R.diagram_narrow, ['prof', 'prop:boardnarrow'], 'FS', -8, 3, 48, {push: 1.05, settle: [0.04, 0.24]}),
-      K(T('diagram_narrow', 'धक्का'), ['prof', 'prop:boardnarrow', 'man'], 'FS', 10, 4, 50, {move: 'pullpush', lead: 0.12, dur: 0.68, push: 1.03}),
+      K(R.diagram_narrow, ['prof', 'prop:boardnarrow', 'man'], 'FS', -8, 3, 48, {push: 1.05, settle: [0.04, 0.24]}),
+      K(T('diagram_narrow', 'धक्का'), ['prof', 'prop:boardnarrow', 'man'], 'FS', 10, 5, 50, {move: 'arc', lead: 0.12, dur: 0.68, push: 1.03}),
     ],
   },
   {

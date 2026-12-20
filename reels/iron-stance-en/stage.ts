@@ -94,14 +94,14 @@ export function stage(f: number): Stage {
       });
       P.push({
         who: 'youngwoman',
-        p: [-2.45, 0, -1.25],
+        p: [-3.3, 0, -1.55],
         act: 'cheer',
         expr: 'surprised',
         gaze: [0.0, 1.2, 0.2],
       });
       P.push({
         who: 'kid',
-        p: [2.45, 0, -1.25],
+        p: [3.3, 0, -1.55],
         act: 'bounce',
         expr: 'surprised',
         gaze: [0.0, 1.2, 0.2],
@@ -167,7 +167,7 @@ export function stage(f: number): Stage {
       const hit1 = ease(Math.max(0, Math.min(1, (lf - 35) / 12)));
       P.push({
         who: 'rancher',
-        p: [-1.10 - 0.75 * hit1, 0, 0.18],
+        p: [-0.95 - 0.45 * hit1, 0, 0.18],
         sweat: true,
         ...seq(lf, mono([
           [0, 'flex', 'rage'],
@@ -187,14 +187,14 @@ export function stage(f: number): Stage {
       });
       P.push({
         who: 'youngwoman',
-        p: [-2.45, 0, -1.15],
+        p: [-2.75, 0, -0.55],
         act: lf >= fImm ? 'cheer' : 'idle',
         expr: lf >= fImm ? 'happy' : 'surprised',
         gaze: [0.55, 1.2, 0.1],
       });
       P.push({
         who: 'youngman',
-        p: [2.25, 0, -1.15],
+        p: [2.25, 0, -0.75],
         act: lf >= fImm ? 'cheer' : 'idle',
         expr: lf >= fImm ? 'grin' : 'surprised',
         gaze: [0.55, 1.2, 0.1],
