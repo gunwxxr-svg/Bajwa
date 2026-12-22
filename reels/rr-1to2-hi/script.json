@@ -1,0 +1,31 @@
+{
+  "lang": "hi",
+  "voice": "fish:0de8162a9e384545a0106046b57488a7",
+  "fish_model": "s3-pro-free",
+  "speed": 1.12,
+  "lead": 0.14,
+  "outro": 1.05,
+  "gap": 0.15,
+  "lines": [
+    {
+      "text": "दस में से छह Trade हार गए, फिर भी account profit में है! कैसे?",
+      "say": "[calm] [serious] दस में से छह Trade हार गए... फिर भी account profit में है! कैसे?",
+      "pause": 0.28
+    },
+    {
+      "text": "ज़्यादातर लोग सोचते हैं कि जीतने के लिए अस्सी से नब्बे percent Trade सही होनी चाहिए। इसलिए वो accuracy के पीछे भागते हैं, और एक loss पर घबरा जाते हैं। पर Market में कमाई accuracy से नहीं, एक और चीज़ से होती है!",
+      "say": "[serious] ज़्यादातर लोग सोचते हैं कि जीतने के लिए अस्सी से नब्बे percent Trade सही होनी चाहिए। इसलिए वो accuracy के पीछे भागते हैं, और एक loss पर घबरा जाते हैं। [confident] पर Market में कमाई accuracy से नहीं, एक और चीज़ से होती है!",
+      "pause": 0.28
+    },
+    {
+      "text": "वो चीज़ है Risk-Reward ratio! मान लो तुम हर Trade में सौ रुपये risk करते हो, और target दो सौ का रखते हो — यानी एक ratio दो। दस में से छह Trade हारे: छह सौ का नुकसान। चार Trade जीते: आठ सौ की कमाई! हार कर भी दो सौ का profit! इसलिए Trade लेने से पहले देखो, target कम से कम Stoploss का double है या नहीं। अगर नहीं, तो वो Trade छोड़ दो।",
+      "say": "[calm] वो चीज़ है Risk-Reward ratio! मान लो तुम हर Trade में सौ रुपये risk करते हो, और target दो सौ का रखते हो — यानी एक ratio दो। [excited] दस में से छह Trade हारे: छह सौ का नुकसान। चार Trade जीते: आठ सौ की कमाई! हार कर भी दो सौ का profit! [confident] इसलिए Trade लेने से पहले देखो, target कम से कम Stoploss का double है या नहीं। अगर नहीं, तो वो Trade छोड़ दो।",
+      "pause": 0.3
+    },
+    {
+      "text": "जीतने वाला Trader सबसे ज़्यादा Trade जीतने वाला नहीं होता, वो होता है जिसका जीत का size हार से बड़ा होता है। आज से हर Trade पर ratio check करो। Reversal King को follow करो, और ये video save कर लो।",
+      "say": "[calm] जीतने वाला Trader सबसे ज़्यादा Trade जीतने वाला नहीं होता, वो होता है जिसका जीत का size हार से बड़ा होता है। आज से हर Trade पर ratio check करो। Reversal King को follow करो, और ये video save कर लो।",
+      "pause": 1
+    }
+  ]
+}

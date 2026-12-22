@@ -1,0 +1,31 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "speed": 1.1,
+  "lead": 0.14,
+  "outro": 1.05,
+  "gap": 0.15,
+  "lines": [
+    {
+      "text": "You lost six out of ten trades, yet your account is in profit. How?",
+      "say": "[calm] [serious] You lost six out of ten trades... yet your account is in profit! How?",
+      "pause": 0.28
+    },
+    {
+      "text": "Most traders think they need eighty to ninety percent accuracy to win. So they chase win rate and panic after one red trade. But profits never come from accuracy alone.",
+      "say": "[serious] Most traders think they need eighty to ninety percent accuracy to win. So they chase win rate and panic after one red trade. [confident] But profits never come from accuracy alone.",
+      "pause": 0.28
+    },
+    {
+      "text": "The secret is Risk-Reward ratio! Suppose you risk one hundred dollars per trade to make two hundred — a one to two ratio. Lose six trades: minus six hundred. Win four trades: plus eight hundred! You still pocket two hundred profit! Before any trade, check if your target is at least double your stoploss. If not, skip it.",
+      "say": "[calm] The secret is Risk-Reward ratio! Suppose you risk one hundred dollars per trade to make two hundred — a one to two ratio. [excited] Lose six trades: minus six hundred. Win four trades: plus eight hundred! You still pocket two hundred profit! [confident] Before any trade, check if your target is at least double your stoploss. If not, skip it.",
+      "pause": 0.3
+    },
+    {
+      "text": "Winning traders are not the ones who win most often. They are the ones whose wins outweigh their losses. Check your ratio on every trade. Follow Reversal King and save this video.",
+      "say": "[calm] Winning traders are not the ones who win most often. They are the ones whose wins outweigh their losses. Check your ratio on every trade. Follow Reversal King and save this video.",
+      "pause": 1
+    }
+  ]
+}
