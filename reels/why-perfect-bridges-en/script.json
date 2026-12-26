@@ -1,0 +1,73 @@
+{
+  "lang": "en",
+  "voice": "fish:8ec9973300874562962bbcb300f82213",
+  "fish_model": "s3-pro-free",
+  "edge_voice": "en-US-AndrewNeural",
+  "speed": 1.14,
+  "lead": 0.18,
+  "outro": 0.45,
+  "gap": 0.12,
+  "room": 0.06,
+  "lines": [
+    {
+      "text": "He drills holes into a brand new suspension bridge right before the opening day.",
+      "say": "[excited] He drills holes into a brand new suspension bridge right before the opening day.",
+      "speed": 1.16,
+      "gap": 0.12
+    },
+    {
+      "text": "You see, two teams are racing to build a massive bridge across a windy valley, and whoever builds the sturdiest one gets the billion dollar contract.",
+      "say": "You see, two teams are racing to build a massive bridge across a windy valley, and whoever builds the sturdiest one gets the billion dollar contract.",
+      "speed": 1.16,
+      "gap": 0.12
+    },
+    {
+      "text": "He is the youngest engineer on the site, and when his boss sees him cutting giant gaps right through the solid steel deck, his face turns bright red. You are ruining the bridge!",
+      "say": "He is the youngest engineer on the site, and when his boss sees him cutting giant gaps right through the solid steel deck, his face turns bright red. [angry] You are ruining the bridge!",
+      "speed": 1.14,
+      "gain": 1.05,
+      "gap": 0.14
+    },
+    {
+      "text": "But he refuses to weld a single gap shut.",
+      "say": "[calm] But he refuses to weld a single gap shut.",
+      "speed": 1.02,
+      "pre": 0.12,
+      "gap": 0.14
+    },
+    {
+      "text": "Meanwhile, the rival team builds a completely solid, smooth concrete deck and finishes first. Cars glide across their bridge like silk, while on his, the wind whistles loud enough to make drivers nervous. The newspapers start calling it The Whistling Bridge, and everyone switches to the smooth one.",
+      "say": "Meanwhile, the rival team builds a completely solid, smooth concrete deck and finishes first. Cars glide across their bridge like silk, while on his, the wind whistles loud enough to make drivers nervous. The newspapers start calling it The Whistling Bridge, and everyone switches to the smooth one.",
+      "speed": 1.18,
+      "gap": 0.16
+    },
+    {
+      "text": "Then autumn arrives, and something weird happens. The winds pick up. On his bridge, the howling sound turns into a steady hum. The air just slips right through. His boss smirks, See? Even the wind is laughing at you.",
+      "say": "Then autumn arrives, and something weird happens. The winds pick up. On his bridge, the howling sound turns into a steady hum. The air just slips right through. [smug] His boss smirks, See? Even the wind is laughing at you.",
+      "speed": 1.13,
+      "pre": 0.14,
+      "gap": 0.16
+    },
+    {
+      "text": "Meanwhile, on the solid perfect bridge, the flat concrete starts catching the wind like a giant sail. The cables begin groaning, twisting sideways against the storm.",
+      "say": "[nervous] Meanwhile, on the solid perfect bridge, the flat concrete starts catching the wind like a giant sail. The cables begin groaning, twisting sideways against the storm.",
+      "speed": 1.08,
+      "gain": 1.06,
+      "gap": 0.14
+    },
+    {
+      "text": "On the windiest night anyone can remember, his bridge barely sways a few inches.",
+      "say": "[whispers] On the windiest night anyone can remember, his bridge barely sways a few inches.",
+      "speed": 1.0,
+      "pre": 0.16,
+      "gap": 0.18
+    },
+    {
+      "text": "And halfway across the valley, the perfect bridge snaps like a ribbon and starts twisting into the canyon. Which is exactly why he drills holes into a brand new suspension bridge right before the opening day.",
+      "say": "[excited] And halfway across the valley, the perfect bridge snaps like a ribbon and starts twisting into the canyon! [calm] Which is exactly why he drills holes into a brand new suspension bridge right before the opening day.",
+      "speed": 1.04,
+      "gain": 1.12,
+      "gap": 0.2
+    }
+  ]
+}

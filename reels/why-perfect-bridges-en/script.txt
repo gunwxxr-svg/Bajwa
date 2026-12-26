@@ -1,0 +1,9 @@
+[hook] He drills holes into a brand new suspension bridge right before the opening day.
+[race] You see, two teams are racing to build a massive bridge across a windy valley, and whoever builds the sturdiest one gets the billion dollar contract.
+[boss] He is the youngest engineer on the site, and when his boss sees him cutting giant gaps right through the solid steel deck, his face turns bright red. You are ruining the bridge!
+[refuse] But he refuses to weld a single gap shut.
+[rival] Meanwhile, the rival team builds a completely solid, smooth concrete deck and finishes first. Cars glide across their bridge like silk, while on his, the wind whistles loud enough to make drivers nervous. The newspapers start calling it The Whistling Bridge, and everyone switches to the smooth one.
+[autumn] Then autumn arrives, and something weird happens. The winds pick up. On his bridge, the howling sound turns into a steady hum. The air just slips right through. His boss smirks, See? Even the wind is laughing at you.
+[sail] Meanwhile, on the solid perfect bridge, the flat concrete starts catching the wind like a giant sail. The cables begin groaning, twisting sideways against the storm.
+[steady] On the windiest night anyone can remember, his bridge barely sways a few inches.
+[snap] And halfway across the valley, the perfect bridge snaps like a ribbon and starts twisting into the canyon. Which is exactly why he drills holes into a brand new suspension bridge right before the opening day.
