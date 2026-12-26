@@ -526,7 +526,7 @@ export const BridgeWorld: React.FC<{d: BridgeMats; f: number; tod: Tod; st: Brid
                 <boxGeometry args={[48, 0.06, 0.07]} />
                 <meshToonMaterial color="#c94436" />
               </mesh>
-              {Array.from({length: 19}, (_, pi) => -18 + pi * 2).map((px) => (
+              {Array.from({length: 19}, (_, i) => -18 + i * 2).map((px, pi) => (
                 <mesh key={pi} position={[px, 0.45, rz]}>
                   <boxGeometry args={[0.1, 0.9, 0.1]} />
                   <meshToonMaterial color="#a82c22" />
