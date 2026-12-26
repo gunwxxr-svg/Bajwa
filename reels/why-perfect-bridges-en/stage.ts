@@ -81,7 +81,7 @@ export function stage(f: number): Stage {
     case 'rival':
       P.push({
         who: 'shopper2',
-        p: [-0.8, 0, -16.8],
+        p: [-0.62, 0, -16.8],
         ...seq(lf, [
           [0, 'present', 'grin'],
           [W('rival', 'solid'), 'flex', 'smug'],

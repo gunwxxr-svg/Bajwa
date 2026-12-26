@@ -39,8 +39,8 @@ export const TAKES: Take[] = [
     name: 'rival',
     why: 'rival smooth concrete bridge glides cars; newspaper mocks whistling bridge',
     keys: [
-      K(R.rival, ['shopper2', 'youngwoman'], 'FS', 18, 8, 48, {push: 1.06}),
-      K(T('rival', 'newspapers'), 'prop:newspaper', 'MS', -8, 4, 44, {move: 'pan', lead: 0.18, dur: 0.55, push: 1.08, occOK: true}),
+      K(R.rival, ['shopper2', 'youngwoman'], 'FS', 10, 8, 52, {push: 1.02}),
+      K(T('rival', 'newspapers'), 'prop:newspaper', 'MS', -14, 5, 48, {move: 'pan', lead: 0.18, dur: 0.55, push: 1.05, occOK: true}),
     ],
   },
   {
