@@ -39,7 +39,7 @@ export function viewOf(c: PersonP, cam: THREE.Vector3, vel?: THREE.Vector3 | nul
   return {yaw, view, dir};
 }
 export function charPts(c: PersonP, f: number, cam: THREE.Vector3, vel?: THREE.Vector3 | null): CharPts {
-  const L = resolveLookAndShape(LOOKS[c.who], SHAPES[c.who], c.look, c.who).look, S = L.scale ?? 1, hk = L.headK ?? 1;
+  const L = resolveLookAndShape(LOOKS[c.who], SHAPES[c.who], c.style, c.who).look, S = L.scale ?? 1, hk = L.headK ?? 1;
   const {yaw, view, dir} = viewOf(c, cam, vel);
   const p = computePose(c, f, view, dir, cam), side = view === 'side', sg = side ? 1 : -1;
   const drop = (l: number[]) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH;

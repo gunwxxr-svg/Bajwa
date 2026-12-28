@@ -27,7 +27,7 @@ export type PersonP = {
   gaze?: V3 | 'cam';
   // ---- ENGINE v2 customization ----
   id?: string;           // optional unique id for camera/checker targeting when reusing a base `who`
-  look?: Partial<Look>;  // runtime look override (any hat/outfit/color/beard/patch/cape/scale)
+  style?: Partial<Look>; // runtime look/outfit override (`look` stays pupil gaze -1..1) (any hat/outfit/color/beard/patch/cape/scale)
   item?: ItemSpec;       // handheld Canvas2D prop at right or left hand pivot
   aura?: string;         // optional vertical glow/flame aura color behind character
   rotZ?: number;         // whole-body Z rotation (e.g. Math.PI/2 for KO/lying flat)
@@ -320,7 +320,7 @@ function viseme(f: number, s: number): Vis {
   return h < 0.12 ? 'M' : h < 0.55 ? 'A' : h < 0.8 ? 'E' : 'O';
 }
 export function computePose(c: PersonP, f: number, view: View, dir: number, cam?: THREE.Vector3): Pose {
-  const L = resolveLookAndShape(LOOKS[c.who], SHAPES[c.who], c.look, c.who).look, s = c.seed ?? ((c.id ?? c.who).length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7);
+  const L = resolveLookAndShape(LOOKS[c.who], SHAPES[c.who], c.style, c.who).look, s = c.seed ?? ((c.id ?? c.who).length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7);
   const ctx: Ctx = {f, t: f / 30, lf: c.lf ?? f, s, view, pace: c.pace ?? 1.45, dir, pointUp: !!c.pointUp, scale: L.scale ?? 1};
   let p = ACTS[c.act ?? 'idle'](ctx); p.expr = c.expr ?? 'neutral';
   if (c.from && (c.k ?? 1) < 1) {
@@ -398,7 +398,7 @@ const ZT: Record<View, {lL: number; lR: number; body: number; aL: number; aR: nu
 };
 
 export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel?: THREE.Vector3 | null}> = ({c, f, cam, vel}) => {
-  const L = resolveLookAndShape(LOOKS[c.who], SHAPES[c.who], c.look, c.who).look, S = L.scale ?? 1, hk = L.headK ?? 1, big = !!L.bigArms;
+  const L = resolveLookAndShape(LOOKS[c.who], SHAPES[c.who], c.style, c.who).look, S = L.scale ?? 1, hk = L.headK ?? 1, big = !!L.bigArms;
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
   // ---- view from motion relative to the camera: across = side view (facing the way it moves), toward = front, away = back
   let view: View = c.view && c.view !== 'auto' ? c.view : 'front', dir = c.dir ?? 1;
@@ -445,7 +445,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   };
   const shx = side ? [-0.025, 0.02] : [-SK.SX, SK.SX], hipx = side ? [-0.012, 0.012] : [-SK.HX, SK.HX];
   const turn = side ? 1.15 : p.turn, rx = SK.RX * hk, ry = SK.RY * hk;
-  const hat = hatTex(c.who, view, c.look);
+  const hat = hatTex(c.who, view, c.style);
   const itemSide = c.item?.side ?? 'R';
   const hideBlob = c.noBlob || Math.abs(c.rotZ ?? 0) > 0.5;
   const drip = (f * 0.004) % 0.09;
@@ -459,18 +459,18 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           {leg(p.lR, 1, hipx[1], Z.lR, false)}
           <group position={[p.x, 0, 0]} rotation={[0, 0, torsoRot]}>
             {L.capeCol && <Part p={capeTex(L.capeCol)} z={back ? Z.body + 0.008 : -0.02} sy={p.tsy} />}
-            <Part p={bodyTex(c.who, view, c.look)} z={Z.body} sy={p.tsy} />
+            <Part p={bodyTex(c.who, view, c.style)} z={Z.body} sy={p.tsy} />
             {arm(p.aL, sg, shx[0], Z.aL, side, p.stL, p.hL, false, itemSide === 'L' ? c.item : undefined)}
             {arm(p.aR, 1, shx[1], Z.aR, false, p.stR, p.hR, !!c.basket, itemSide === 'R' ? c.item : undefined)}
             <group position={[0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, Z.head]} rotation={[0, 0, p.hd]}>
               <group position={[0, SK.HC * hk, 0]}>
-                <Part p={headTex(c.who, view, c.look)} />
+                <Part p={headTex(c.who, view, c.style)} />
                 {/* FACES: 3/4 turn - features slide up to ~0.16 m*turn toward the look side and compress; eyes sit low and close under the brows */}
                 {!back && <group position={[(side ? 0.12 : 0.16) * turn * hk, p.lookY * hk, 0.002]} scale={[hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk, 1]}>
                   <Part p={eyesTex(eyeK, p.look * 2.2)} x={p.look * 0.024} y={-0.004} z={0.001} />
                   <Part p={browsTex(ex.b)} x={p.look * 0.014} y={0.066 + p.brow} z={0.0015} />
                   <Part p={mouthTex(ex.m, p.vis)} x={p.look * 0.016 + (side ? 0.012 : 0)} y={-0.112} z={0.001} />
-                  <Part p={accTex(c.who, c.look)} z={0.002} />
+                  <Part p={accTex(c.who, c.style)} z={0.002} />
                 </group>}
                 {hat && <Part p={hat} y={p.hat} x={side ? 0.01 : 0} z={0.006} />}
                 {p.sweat > 0.5 && !back && <Part p={sweatTex()} x={rx * 0.92} y={ry * 0.45 - drip} z={0.008} />}

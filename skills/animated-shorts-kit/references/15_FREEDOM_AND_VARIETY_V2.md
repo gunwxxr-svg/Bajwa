@@ -35,7 +35,7 @@ Save a short `style.json` inside `reels/<slug>/` before coding `set.tsx` / `stag
 
 ## 2. Characters v2 — Unlimited Custom Characters (NO Longer Fixed to 22!)
 
-You still pass a base `who` literal (`'man'`, `'woman'`, `'goldman'`, `'rancher'`, etc.) for base body proportions/rig, **and now customize EVERYTHING at runtime** via `look?: Partial<Look>`, `id`, `item`, `aura`, `rotZ`, `hipOff`!
+You still pass a base `who` literal (`'man'`, `'woman'`, `'goldman'`, `'rancher'`, etc.) for base body proportions/rig, **and now customize EVERYTHING at runtime** via `style?: Partial<Look>` (`look?: number` stays pupil gaze `-1..1`!), `id`, `item`, `aura`, `rotZ`, `hipOff`!
 
 ```ts
 {
@@ -44,7 +44,7 @@ You still pass a base `who` literal (`'man'`, `'woman'`, `'goldman'`, `'rancher'
   p: [-1.4, 0, 0.2],
   act: 'aim',
   expr: 'grin',
-  look: {
+  style: {
     outfit: 'pirate',
     main: '#2a2232',
     second: '#f4ead6',
