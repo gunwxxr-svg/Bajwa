@@ -13,7 +13,7 @@ const D2R = Math.PI / 180;
 import {shotAt, cl, type V3, TOTAL, oldF, realOf, span, shotEndReal, T, SHOT_REAL, END_REAL} from '../core/clock';
 import {stage, velocities} from '../core/staging';
 import {computePose, PersonP} from '../chars/rig';
-import {SK, LOOKS, CART_K} from '../chars/charparts';
+import {SK, LOOKS, SHAPES, CART_K, HAT_META, resolveLookAndShape} from '../chars/charparts';
 import {TAKES, PROPS, KICKS, WHIPS, FLASHES} from '@story/takes';
 import type {Size, Setup, Move, Take} from './takes_api';
 export type {Size, Setup, Move, Take};
@@ -21,8 +21,8 @@ export {TAKES, PROPS, KICKS, WHIPS, FLASHES, oldF, realOf, span, shotEndReal, T}
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const UPW = V(0, 1, 0);
 
-const HAT_TOP: Record<string, number> = {fedora: 0.34, boater: 0.3, cloche: 0.33, cap: 0.29};
-const HAT_W: Record<string, number> = {fedora: 1.4, boater: 1.32, cloche: 1.2, cap: 1.15};
+const HAT_TOP = (h: string) => HAT_META[h]?.top ?? 0.34;
+const HAT_W = (h: string) => HAT_META[h]?.w ?? 1.25;
 export type CharPts = {head: THREE.Vector3; top: THREE.Vector3; chin: THREE.Vector3; cheekL: THREE.Vector3; cheekR: THREE.Vector3; eyes: THREE.Vector3; mouth: THREE.Vector3;
   shoulders: THREE.Vector3; hips: THREE.Vector3; feet: THREE.Vector3; footL: THREE.Vector3; footR: THREE.Vector3; handL: THREE.Vector3; handR: THREE.Vector3; basket?: THREE.Vector3; rx: number};
 /** same view / facing logic as Character in rig.tsx */
@@ -39,7 +39,7 @@ export function viewOf(c: PersonP, cam: THREE.Vector3, vel?: THREE.Vector3 | nul
   return {yaw, view, dir};
 }
 export function charPts(c: PersonP, f: number, cam: THREE.Vector3, vel?: THREE.Vector3 | null): CharPts {
-  const L = LOOKS[c.who], S = L.scale ?? 1, hk = L.headK ?? 1;
+  const L = resolveLookAndShape(LOOKS[c.who], SHAPES[c.who], c.look, c.who).look, S = L.scale ?? 1, hk = L.headK ?? 1;
   const {yaw, view, dir} = viewOf(c, cam, vel);
   const p = computePose(c, f, view, dir, cam), side = view === 'side', sg = side ? 1 : -1;
   const drop = (l: number[]) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH;
@@ -51,7 +51,7 @@ export function charPts(c: PersonP, f: number, cam: THREE.Vector3, vel?: THREE.V
   const head = add(neck, rot(0, SK.HC * hk, ha)), rx = SK.RX * hk, ry = SK.RY * hk;
   const hp = (x: number, y: number) => add(head, rot(x, y, ha));
   const hat = L.hat, hairTop = L.hairStyle === 'bun' ? ry + 0.09 * hk : ry + 0.02;
-  const topL = hat ? Math.max(hairTop, HAT_TOP[hat] * hk + p.hat) : hairTop, wHalf = rx * Math.max(1.08, hat ? HAT_W[hat] : 1);
+  const topL = hat ? Math.max(hairTop, HAT_TOP(hat) * hk + p.hat) : hairTop, wHalf = rx * Math.max(1.08, hat ? HAT_W(hat) : 1);
   const turn = side ? 1.15 : p.turn;
   const shx = side ? [-0.025, 0.02] : [-SK.SX, SK.SX];
   const arm = (a: number[], s: number, x: number, st: number) => {
@@ -62,7 +62,8 @@ export function charPts(c: PersonP, f: number, cam: THREE.Vector3, vel?: THREE.V
   };
   const hR = arm(p.aR, 1, shx[1], p.stR), hL = arm(p.aL, sg, shx[0], p.stL);
   const right = V(Math.cos(yaw), 0, -Math.sin(yaw)), sx = dir * S / Math.sqrt(p.sq), sy = S * p.sq;
-  const W = (q: [number, number]) => V(c.p[0], c.p[1], c.p[2]).addScaledVector(right, q[0] * sx).add(V(0, q[1] * sy, 0));
+  const rz = c.rotZ ?? 0, cr = rz ? Math.cos(rz) : 1, sr = rz ? Math.sin(rz) : 0, ho = c.hipOff ?? 0;
+  const W = (q: [number, number]) => { const lx = q[0] * sx, ly = q[1] * sy; return V(c.p[0], c.p[1] + ho, c.p[2]).addScaledVector(right, lx * cr - ly * sr).add(V(0, lx * sr + ly * cr, 0)); };
   return {
     head: W(head), top: W(hp(0, topL)), chin: W(hp(0, -ry - 0.01)), cheekL: W(hp(-wHalf, 0)), cheekR: W(hp(wHalf, 0)),
     eyes: W(hp(turn * 0.12 * hk, 0.01)), mouth: W(hp(turn * 0.12 * hk, -0.105 * hk)),
@@ -80,7 +81,7 @@ type Sample = {pts: THREE.Vector3[]; anchor: THREE.Vector3; head?: CharPts; nCha
 const cartBox = (c: {p: V3; ry?: number; sc?: number}) => { const r = c.ry ?? 0, o: THREE.Vector3[] = [], k = (c.sc ?? 1) * CART_K;
   for (const x of [-0.33 * k, 0.33 * k]) for (const z of [-0.24 * k, 0.24 * k]) for (const y of [0, 1.05 * k]) o.push(V(c.p[0] + x * Math.cos(r) + z * Math.sin(r), y, c.p[2] - x * Math.sin(r) + z * Math.cos(r)));
   return o; };
-export function findPerson(st: ReturnType<typeof stage>, who: string) { return st.people.findIndex((p) => p.who === who); }
+export function findPerson(st: ReturnType<typeof stage>, who: string) { const byId = st.people.findIndex((p) => p.id === who); return byId >= 0 ? byId : st.people.findIndex((p) => p.who === who); }
 /** key points of the subject list at one instant (old frame f) seen from roughly `cam` */
 function sampleAt(sub: string[], size: Size, f: number, cam: THREE.Vector3): Sample {
   const st = stage(f), vel = velocities(f, st), pts: THREE.Vector3[] = []; let anchor = V(0, 0, 0), na = 0, head: CharPts | undefined, nChar = 0;
@@ -170,11 +171,31 @@ const whipAmt = (rt: number) => { for (const w of WHIPS) { const d = rt - w.t;
   if (d >= 0 && d < WH) { const u = 1 - (d + 1 / 30) / WH; return {ang: -w.s * 0.6 * u * u, blur: 10 * u * u}; } } return {ang: 0, blur: 0}; };
 export const inWhip = (rt: number) => WHIPS.some((w) => rt >= w.t - WH - 1e-6 && rt < w.t + WH);
 export const flashAt = (rt: number) => { for (const x of FLASHES) { const d = Math.floor((rt - x.t) * 30 + 1e-6); if (d >= 0 && d < 4) return x.a * [1, 0.55, 0.25, 0.08][d]; } return 0; };
+export type TransitionState = {alpha: number; col: string; wipe?: Setup['wipe']; progress: number};
+/** v2 transition overlay centered at any cut/key that specifies `dissolve` frames (0 = inactive). */
+export function transitionAt(rt: number): TransitionState {
+  for (let i = 0; i < TK.length; i++) {
+    const tk = TK[i];
+    for (let j = 0; j < tk.ks.length; j++) {
+      const s = tk.ks[j].s;
+      if (!s.dissolve || s.dissolve <= 0) continue;
+      const tCut = j === 0 ? tk.t0 : tk.ks[j].ts;
+      const half = (s.dissolve / 30) * 0.5;
+      const d = rt - tCut;
+      if (Math.abs(d) <= half) {
+        const progress = (d + half) / Math.max(1e-4, 2 * half);
+        const alpha = Math.sin(progress * Math.PI);
+        return {alpha, col: s.dissolveCol ?? '#0a0b10', wipe: s.wipe, progress};
+      }
+    }
+  }
+  return {alpha: 0, col: '#0a0b10', progress: 0};
+}
 
 // ---------------- evaluation ----------------
 const DOF: Record<Size, number> = {ECU: 30, CU: 28, MCU: 22, MS: 17, FS: 12, WS: 7, EWS: 3};
 const easeF = (k: Setup['ease'] | 'ref', u: number) => { u = cl(u); if (k === 'ref') u = Math.pow(u, 0.8); return k === 'lin' ? u : k === 'out' ? 1 - (1 - u) * (1 - u) : k === 'in' ? u * u : u * u * (3 - 2 * u); };   // 'ref': velocity peak at ~42 % of the move (reference median 40 %)
-export type Cam = {p: THREE.Vector3; l: THREE.Vector3; fov: number; roll: number; yaw: number; pitch: number; blur: number; key: string; focus: number; cInf: number; setup: Setup; shot: string; anchor: THREE.Vector3};
+export type Cam = {p: THREE.Vector3; l: THREE.Vector3; fov: number; roll: number; yaw: number; pitch: number; blur: number; blurDir?: number; key: string; focus: number; cInf: number; setup: Setup; shot: string; anchor: THREE.Vector3};
 // ---- take timeline ----
 const t0Of = (t: Take) => (SHOT_REAL[t.name] !== undefined && Math.abs(SHOT_REAL[t.name] - t.keys[0].at) < 1e-6 ? span(t.name)[0] : t.keys[0].at);   // snap to the staging beat's first frame
 const TK = TAKES.map((t, i) => ({...t, t0: t0Of(t), t1: i + 1 < TAKES.length ? t0Of(TAKES[i + 1]) : END_REAL + 1 / 30,
@@ -288,7 +309,7 @@ export function camAt(rt: number): Cam {
   const mb = moving && s.move === 'whip' ? (s.blur ?? 9) * Math.sin(Math.PI * u) ** 2 : 0;   // in-take whip pan: motion blur
   const focus = Math.max(0.3, F.anchor.clone().sub(p).dot(fwd));
   const prev = tk.ks[Math.max(0, j - 1)].s, cInf = moving ? (prev.dof ?? DOF[prev.size]) + ((s.dof ?? DOF[s.size]) - (prev.dof ?? DOF[prev.size])) * easeF('ref', u) : (s.dof ?? DOF[s.size]);
-  return {p, l, fov: F.fov * fz, roll, yaw, pitch, blur: Math.max(w.blur, mb), key: tk.name + j + (moving ? '~' : ''), focus, cInf, setup: s, shot: tk.name, anchor: F.anchor};
+  const blurVal = Math.max(w.blur, mb); return {p, l, fov: F.fov * fz, roll, yaw, pitch, blur: blurVal, blurDir: blurVal > 0.5 ? (w.ang >= 0 ? 1 : -1) : 0, key: tk.name + j + (moving ? '~' : ''), focus, cInf, setup: s, shot: tk.name, anchor: F.anchor};
 }
 /** apply to a three camera (used by the Rig and by the framing checker, so both see the same image) */
 export function applyCam(camera: THREE.PerspectiveCamera, c: Cam) {

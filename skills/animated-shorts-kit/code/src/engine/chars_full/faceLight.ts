@@ -27,7 +27,11 @@ export const FACE_LIGHT: Record<Tod | 'night', {lit: M3; rim: M3; cast: M3; cast
   workshop: {lit: [1.0, 0.96, 0.88], rim: [0.84, 0.74, 0.72], cast: [0.74, 0.66, 0.66], castRim: [0.6, 0.52, 0.55], shape: [-0.6, 0.35, 0.45, 0.5]},   // v14: lighter cream (v13 values read pink-grey / dirty)
   // RC night (rc2_035 / rc2_045): lilac-pink face L ~84-90 a* +17..22
   indoor: {lit: [1.02, 1.02, 0.92], rim: [0.68, 0.62, 0.6], cast: [0.78, 0.73, 0.71], castRim: [0.66, 0.6, 0.58], shape: [-0.7, 0.5, 0.5, 0.5]},   // engine v2: daylight interior = day face light
-  night: {lit: [0.93, 0.92, 0.98], rim: [0.74, 0.72, 0.84], cast: [0.7, 0.68, 0.8], castRim: [0.6, 0.58, 0.72], shape: [-0.7, 0.5, 0.5, 0.5]},   // engine v2: cool moonlight, NOT purple (old night preset turned faces violet)
+  night:  {lit: [0.93, 0.92, 0.98], rim: [0.74, 0.72, 0.84], cast: [0.7, 0.68, 0.8], castRim: [0.6, 0.58, 0.72], shape: [-0.7, 0.5, 0.5, 0.5]},   // engine v2: cool moonlight, NOT purple (old night preset turned faces violet)
+  sunset: {lit: [1.02, 0.9, 0.82], rim: [0.76, 0.56, 0.58], cast: [0.74, 0.58, 0.6], castRim: [0.62, 0.48, 0.5], shape: [-0.45, 0.1, 0.5, 0.5]},
+  storm:  {lit: [0.92, 0.95, 0.98], rim: [0.66, 0.7, 0.76], cast: [0.68, 0.72, 0.78], castRim: [0.58, 0.62, 0.68], shape: [-0.65, 0.4, 0.5, 0.4]},
+  desert: {lit: [1.02, 1.0, 0.9], rim: [0.74, 0.64, 0.56], cast: [0.8, 0.72, 0.66], castRim: [0.68, 0.6, 0.56], shape: [-0.65, 0.45, 0.5, 0.55]},
+  cave:   {lit: [1.0, 0.92, 0.82], rim: [0.72, 0.62, 0.62], cast: [0.64, 0.56, 0.58], castRim: [0.54, 0.46, 0.48], shape: [-0.55, 0.3, 0.45, 0.4]},
 };
 /** lamp used as the face key light in practical-lit interiors (Cart.tsx Lights: IN spot) */
 const WORKSHOP_LAMP: M3 = [11.7, 2.3, -0.4];

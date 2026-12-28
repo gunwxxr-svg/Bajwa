@@ -22,6 +22,13 @@ from scipy import signal
 
 SR = 48000
 ROOT = Path(__file__).resolve().parents[3]
+TOOLS_DIR = Path(__file__).resolve().parent
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+try:
+    import foley_lib as foley  # noqa: F401
+except Exception:
+    foley = None
 STORY = sys.argv[1] if len(sys.argv) > 1 else '01_example'
 
 tl = (ROOT / f'src/videos/{STORY}/timeline.ts').read_text(encoding='utf-8')

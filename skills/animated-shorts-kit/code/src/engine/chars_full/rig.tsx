@@ -5,11 +5,12 @@
 import React from 'react';
 import * as THREE from 'three';
 import {faceMaterial, type FaceDims} from './faceLight';   // FACE-AGENT
-import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, setInkFlip} from './charparts';   // LINE-AGENT: setInkFlip
+import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, type Look, type ItemSpec, HAT_META, resolveLookAndShape, getRegisteredLook, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, capeTex, itemTex, auraTex, setInkFlip} from './charparts';   // LINE-AGENT: setInkFlip
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'type' | 'phone';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'type' | 'phone'
+  | 'lie' | 'fall' | 'crouch' | 'punch' | 'swing' | 'aim' | 'jump' | 'kneel' | 'eat' | 'holdChest' | 'lean';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -25,6 +26,14 @@ export type PersonP = {
   /** FACES: gaze target - a world point (scene partner's position / prop) or 'cam' (addressing the viewer). Drives pupils, a 3/4 face
    *  turn (features slide 10-20 % HW toward it) and a head roll. Explicit `look` / `turn` still win. */
   gaze?: V3 | 'cam';
+  // ---- ENGINE v2 customization ----
+  id?: string;           // optional unique id for camera/checker targeting when reusing a base `who`
+  look?: Partial<Look>;  // runtime look override (any hat/outfit/color/beard/patch/cape/scale)
+  item?: ItemSpec;       // handheld Canvas2D prop at right or left hand pivot
+  aura?: string;         // optional vertical glow/flame aura color behind character
+  rotZ?: number;         // whole-body Z rotation (e.g. Math.PI/2 for KO/lying flat)
+  hipOff?: number;       // vertical offset (m) e.g. jump height / bed / airborne
+  noBlob?: boolean;      // hide ground shadow circle
 };
 /** pick the action for a local frame from a list of [startFrame, act, expr]; cross-fades over `fade` frames */
 export function seq(lf: number, list: [number, ActName, Expr?][], fade = 6): Pick<PersonP, 'act' | 'expr' | 'from' | 'k' | 'lf'> {
@@ -242,6 +251,17 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.aR = armIK(0.06 + j, 0.03 + 0.5 * k, 1); p.aL = armIK(0.07, 0.01, 1); p.hR = p.hL = 'fist'; p.hd = 0.08; p.lookY = -0.01; return p; },   // HANDS: hands low on the lap/desk edge, elbows close; the right one writes
   phone: (c) => { const p = idle(c); p.aR = armIK(0.12, 0.33, 1); p.hR = 'fist'; p.hd = 0.1; p.lookY = -0.012; return p; },   // phone held at chest, head down
   wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
+  lie: (c) => { const p = idle(c); p.y = -0.34; p.aL = [0.22, 0.12, 0]; p.aR = [0.22, 0.12, 0]; p.lL = [0.05, 0.05, 0, 0]; p.lR = [0.05, -0.05, 0, 0]; p.hd = 0.02 * Math.sin(c.t * 1.1); return p; },
+  fall: (c) => { const p = idle(c), w = Math.sin(c.f * 0.55 + c.s); p.aL = [2.4 + 0.35 * w, 0.4, 0]; p.aR = [2.4 - 0.35 * w, 0.4, 0]; p.hL = p.hR = 'open'; p.lL = [0.45, -0.35, 0, 0.2]; p.lR = [-0.3, -0.5, 0, 0.2]; p.sq = 1.05; p.hd = -0.1 * w; return p; },
+  crouch: (c) => { const p = idle(c); p.y = -0.14; p.sq = 0.88; p.tsy = 0.94; p.lL = [0.55, -0.85, 0.3, 0.35]; p.lR = [0.55, -0.85, 0.3, 0.35]; p.aL = [0.35, 0.65, 0]; p.aR = [0.35, 0.65, 0]; p.lean = 0.18; return p; },
+  punch: (c) => { const p = idle(c), u = cl(c.lf / 10), hit = u < 0.35 ? u / 0.35 : 1 - (u - 0.35) / 0.65; const k = sm(hit); p.lean = 0.18 * k; p.tilt = -0.12 * k; p.aR = blendArm([0.2, 1.4, 0], [1.55, 0.02, 0], k); p.aL = [0.35, 1.35, 0]; p.hR = p.hL = 'fist'; p.lL = [-0.24, 0, 0, 0]; p.lR = [0.28, 0, 0, 0]; p.stR = 1 + 0.14 * k; return p; },
+  swing: (c) => { const p = idle(c), u = cl((c.lf % 18) / 14), k = Math.sin(u * Math.PI); p.tilt = -0.14 * (0.5 - u); p.aR = [lerp(2.45, 0.55, sm(u)), lerp(0.25, 0.08, sm(u)), 0]; p.aL = [0.25, 0.85, 0]; p.hR = 'fist'; p.y = 0.01 * k; return p; },
+  aim: (c) => { const p = idle(c); p.aR = [1.52, 0.04, 0]; p.aL = c.view === 'side' ? [1.25, 0.35, 0] : REST; p.hR = 'fist'; p.hd = -0.05; p.look = 0.6; p.turn = 0.32; p.lL = [-0.14, 0, 0, 0]; p.lR = [0.18, 0, 0, 0]; return p; },
+  jump: (c) => { const p = idle(c), u = (c.lf % 24) / 24, air = Math.sin(u * Math.PI); p.y = 0.34 * air; p.sq = 1 + 0.12 * air - 0.1 * (1 - air); p.aL = [2.25 * air + 0.2, 0.25, 0]; p.aR = [2.25 * air + 0.2, 0.25, 0]; p.lL = [0.35 * air, -0.55 * air, 0, 0.25 * air]; p.lR = [0.35 * air, -0.55 * air, 0, 0.25 * air]; return p; },
+  kneel: (c) => { const p = idle(c); p.y = -0.16; p.lL = [0.85, -1.45, 0.5, 0.3]; p.lR = [-0.15, -1.35, 0.4, 0.35]; p.aL = [0.28, 0.45, 0]; p.aR = [0.28, 0.45, 0]; p.hd = 0.06; return p; },
+  eat: (c) => { const p = idle(c), ch = Math.sin(c.f * 0.42); p.aR = armIK(0.08, SK.NECK + SK.HC - SK.RY * 0.55 + 0.02 * ch, 1); p.aL = REST; p.hR = 'fist'; p.hd = 0.08 + 0.04 * ch; return p; },
+  holdChest: (c) => { const p = idle(c); p.aR = armIK(0.02, 0.28, 1); p.aL = armIK(-0.04, 0.26, 1); p.hR = p.hL = 'open'; p.lean = 0.08; p.hd = 0.09; return p; },
+  lean: (c) => { const p = idle(c); p.tilt = 0.16 * c.dir; p.lL = [0.16, 0, 0, 0]; p.lR = [-0.08, 0, 0, 0.08]; p.aL = HIP_HAND; p.aR = REST; return p; },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
 
@@ -301,7 +321,7 @@ function viseme(f: number, s: number): Vis {
   return h < 0.12 ? 'M' : h < 0.55 ? 'A' : h < 0.8 ? 'E' : 'O';
 }
 export function computePose(c: PersonP, f: number, view: View, dir: number, cam?: THREE.Vector3): Pose {
-  const L = LOOKS[c.who], s = c.seed ?? (c.who.length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7);
+  const L = resolveLookAndShape(LOOKS[c.who], SHAPES[c.who], c.look, c.who).look, s = c.seed ?? ((c.id ?? c.who).length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7);
   const ctx: Ctx = {f, t: f / 30, lf: c.lf ?? f, s, view, pace: c.pace ?? 1.45, dir, pointUp: !!c.pointUp, scale: L.scale ?? 1};
   let p = ACTS[c.act ?? 'idle'](ctx); p.expr = c.expr ?? 'neutral';
   if (c.from && (c.k ?? 1) < 1) {
@@ -352,6 +372,8 @@ const NOINK = 3;
 const unit = new THREE.PlaneGeometry(1, 1);
 const blobGeo = new THREE.CircleGeometry(1, 28);
 const blobMat = new THREE.MeshBasicMaterial({color: '#000', transparent: true, opacity: 0.26, depthWrite: false});
+const auraMats = new Map<string, THREE.MeshBasicMaterial>();
+const getAuraMat = (col: string) => { let m = auraMats.get(col); if (!m) { m = new THREE.MeshBasicMaterial({map: auraTex(col).tex, transparent: true, opacity: 0.72, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false}); auraMats.set(col, m); } return m; };
 const mats = new Map<string, THREE.MeshBasicMaterial>();
 const TINT = new THREE.Color('#ffffff');
 const FAR = 0.74;
@@ -362,11 +384,11 @@ const tintOf = (m: THREE.MeshBasicMaterial, k: string) => { const far = k.endsWi
 /** global light tint of all characters (mood: warm store -> blue night) */
 export function setCharTint(c: THREE.Color) { TINT.copy(c); mats.forEach((m, k) => tintOf(m, k)); }
 /** FACE-AGENT: head + hat cards get the per-frame face light (faceLight.ts): head-centred texture frame, head radii, hat brim */
-const BRIM: Record<string, {y: number; R: number}> = {fedora: {y: 0.58, R: 1.42}, boater: {y: 0.58, R: 1.34}, cap: {y: 0.36, R: 1.28}, cloche: {y: 0.32, R: 1.15}};
 function faceDims(p: PartTex): FaceDims | null {
-  const m = /^(head|hat):([a-z0-9]+):(front|side|back)(\|inkM)?$/.exec(p.key); if (!m) return null;   // v17: mirrored rigs (|inkM) get the face light too
-  const who = m[2] as Who, L = LOOKS[who], k = L.headK ?? 1, S = SHAPES[who];
-  const brim = m[1] === 'head' && L.hat && m[3] !== 'back' ? BRIM[L.hat] : undefined;
+  const m = /^(head|hat):([a-z0-9]+)(?::([a-z0-9_]+))?:(front|side|back)(\|inkM)?$/.exec(p.key); if (!m) return null;   // v17+v2: supports runtime look hashes & |inkM
+  const who = m[2] as Who, reg = m[3] ? (getRegisteredLook(`${who}:${m[3]}`) ?? getRegisteredLook(m[3])) : undefined;
+  const L = reg ? reg.look : LOOKS[who], S = reg ? reg.shape : SHAPES[who], k = L.headK ?? 1;
+  const brim = m[1] === 'head' && L.hat && m[4] !== 'back' ? HAT_META[L.hat]?.brim : undefined;
   return {w: p.w, h: p.h, ax: p.ax, ay: p.ay, rx: SK.RX * k * S.w, ry: SK.RY * k * S.h, kind: m[1] as 'head' | 'hat', brim};
 }
 function mat(p: PartTex, far = false) {
@@ -390,7 +412,7 @@ const ZT: Record<View, {lL: number; lR: number; body: number; aL: number; aR: nu
 };
 
 export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel?: THREE.Vector3 | null}> = ({c, f, cam, vel}) => {
-  const L = LOOKS[c.who], S = L.scale ?? 1, hk = L.headK ?? 1, big = !!L.bigArms;
+  const L = resolveLookAndShape(LOOKS[c.who], SHAPES[c.who], c.look, c.who).look, S = L.scale ?? 1, hk = L.headK ?? 1, big = !!L.bigArms;
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
   // ---- view from motion relative to the camera: across = side view (facing the way it moves), toward = front, away = back
   let view: View = c.view && c.view !== 'auto' ? c.view : 'front', dir = c.dir ?? 1;
@@ -420,8 +442,9 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
         <group position={[0, -SK.S, 0]} rotation={[0, 0, -s * (l[0] + l[1]) + s * l[2]]}><IF t={foot} far={far} z={0.0002} /></group>
       </group>
     </group>);
-  const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean) => {
+  const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean, item?: ItemSpec) => {
     const ht = handTex(hand, big, FACE), comp = -(torsoRot + s * (a[0] + a[1] + a[2]));
+    const itTex = item ? itemTex(item) : null;
     return (
       <group position={[x, SK.SY * p.tsy + p.sh, z]} rotation={[0, 0, s * a[0]]}>
         <IF t={ua} sy={st} far={far} />
@@ -430,34 +453,39 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           <group position={[0, -SK.FA * st, 0]} rotation={[0, 0, s * a[2]]}>
             <IF t={ht} far={far} z={0.0004} />
             {basket && <group rotation={[0, 0, comp + p.swing]}><Part p={basketTex()} z={-0.0012} far={far} /></group>}
+            {itTex && item && <group rotation={[0, 0, comp + (item.rot ?? 0)]} scale={item.scale ?? 1}><Part p={itTex} z={item.kind === 'shield' ? 0.008 : 0.002} far={far} /></group>}
           </group>
         </group>
       </group>);
   };
   const shx = side ? [-0.025, 0.02] : [-SK.SX, SK.SX], hipx = side ? [-0.012, 0.012] : [-SK.HX, SK.HX];
   const turn = side ? 1.15 : p.turn, rx = SK.RX * hk, ry = SK.RY * hk;
-  const hat = hatTex(c.who, view);
+  const hat = hatTex(c.who, view, c.look);
+  const itemSide = c.item?.side ?? 'R';
+  const hideBlob = c.noBlob || Math.abs(c.rotZ ?? 0) > 0.5;
   const drip = (f * 0.004) % 0.09;
   const el = (   // LINE-AGENT: built while setInkFlip(dir) is active, then reset
     <group position={c.p} rotation={[0, yaw, 0]}>
-      <mesh geometry={blobGeo} material={blobMat} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]} scale={[0.27 * S, 0.15 * S, 1]} />
-      <group scale={[dir * S / Math.sqrt(p.sq), S * p.sq, S]}>
+      {!hideBlob && <mesh geometry={blobGeo} material={blobMat} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]} scale={[0.27 * S, 0.15 * S, 1]} />}
+      <group position={[0, c.hipOff ?? 0, 0]} rotation={[0, 0, c.rotZ ?? 0]} scale={[dir * S / Math.sqrt(p.sq), S * p.sq, S]}>
+        {c.aura && <mesh geometry={unit} material={getAuraMat(c.aura)} position={[0, 0.72 + 0.04 * Math.sin(f * 0.35), -0.06]} scale={[1.25 * (1 + 0.05 * Math.sin(f * 0.45)), 1.9 * (1 + 0.06 * Math.cos(f * 0.3)), 1]} layers={NOINK} />}
         <group position={[0, hipY, 0]}>
           {leg(p.lL, sg, hipx[0], Z.lL, side)}
           {leg(p.lR, 1, hipx[1], Z.lR, false)}
           <group position={[p.x, 0, 0]} rotation={[0, 0, torsoRot]}>
-            <Part p={bodyTex(c.who, view)} z={Z.body} sy={p.tsy} />
-            {arm(p.aL, sg, shx[0], Z.aL, side, p.stL, p.hL, false)}
-            {arm(p.aR, 1, shx[1], Z.aR, false, p.stR, p.hR, !!c.basket)}
+            {L.capeCol && <Part p={capeTex(L.capeCol)} z={back ? Z.body + 0.008 : -0.02} sy={p.tsy} />}
+            <Part p={bodyTex(c.who, view, c.look)} z={Z.body} sy={p.tsy} />
+            {arm(p.aL, sg, shx[0], Z.aL, side, p.stL, p.hL, false, itemSide === 'L' ? c.item : undefined)}
+            {arm(p.aR, 1, shx[1], Z.aR, false, p.stR, p.hR, !!c.basket, itemSide === 'R' ? c.item : undefined)}
             <group position={[0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, Z.head]} rotation={[0, 0, p.hd]}>
               <group position={[0, SK.HC * hk, 0]}>
-                <Part p={headTex(c.who, view)} />
+                <Part p={headTex(c.who, view, c.look)} />
                 {/* FACES: 3/4 turn - features slide up to ~0.16 m*turn toward the look side and compress; eyes sit low and close under the brows */}
                 {!back && <group position={[(side ? 0.12 : 0.16) * turn * hk, p.lookY * hk, 0.002]} scale={[hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk, 1]}>
                   <Part p={eyesTex(eyeK, p.look * 2.2)} x={p.look * 0.024} y={-0.004} z={0.001} />
                   <Part p={browsTex(ex.b)} x={p.look * 0.014} y={0.066 + p.brow} z={0.0015} />
                   <Part p={mouthTex(ex.m, p.vis)} x={p.look * 0.016 + (side ? 0.012 : 0)} y={-0.112} z={0.001} />
-                  <Part p={accTex(c.who)} z={0.002} />
+                  <Part p={accTex(c.who, c.look)} z={0.002} />
                 </group>}
                 {hat && <Part p={hat} y={p.hat} x={side ? 0.01 : 0} z={0.006} />}
                 {p.sweat > 0.5 && !back && <Part p={sweatTex()} x={rx * 0.92} y={ry * 0.45 - drip} z={0.008} />}

@@ -12,7 +12,7 @@ import {LOOK_LIGHT, LOOK_FOG, LOOK_CHAR_TINT, LOOK_HALO, LOOK_GRADE, LOOK_BLACK,
 import {AOPass, PREM, ColourEffect} from '../look/premium';
 import {TOTAL, shotAt, type V3, warp} from '../core/clock';
 import {stage, velocities} from '../core/staging';
-import {camAt, applyCam, flashAt, Cam} from '../camera/camera';
+import {camAt, applyCam, flashAt, transitionAt, Cam, type TransitionState} from '../camera/camera';
 import {Character, setCharTint} from '../chars/rig';
 import {setFaceLight, sunOffset} from '../chars/faceLight';   // engine v2: face light (no-op in the lite tier)
 import {WORDS, CAPS} from '@story/timeline';
@@ -20,6 +20,10 @@ import {INTERIOR} from '@story/look';
 import * as STORY_LOOK from '@story/look';
 /** story may export TONE = false: skip the Neutral tone map (it compresses everything above ~0.76 luma, so near-white area collapses) */
 const TONE = (STORY_LOOK as any).TONE !== false;
+/** v2 story hooks: OUTDOOR = true or GROCERY_FX = false hides legacy grocery lamps/shafts; HALO = false hides character rim halos; FOG = false disables distance fog */
+const SHOW_GROCERY_FX = (STORY_LOOK as any).OUTDOOR !== true && (STORY_LOOK as any).GROCERY_FX !== false;
+const SHOW_HALO = (STORY_LOOK as any).HALO !== false;
+const STORY_FOG = (STORY_LOOK as any).FOG !== false;
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
 import {moodAt} from '../kits/grocery/store';
 export {TOTAL};
@@ -107,10 +111,10 @@ const FX: React.FC<{f: number; people: {p: V3}[]; carts: {p: V3}[]; cam: THREE.V
     {carts.map((c, i) => <mesh key={'c' + i} geometry={plane} material={mats.contact} rotation={[-Math.PI / 2, 0, 0]} position={[c.p[0], 0.008, c.p[2]]} scale={[1.0, 0.7, 1]} renderOrder={1} />)}
     {people.map((p, i) => <group key={'p' + i}>
       <mesh geometry={plane} material={mats.contact} rotation={[-Math.PI / 2, 0, 0]} position={[p.p[0], 0.009, p.p[2]]} scale={[0.95, 0.55, 1]} renderOrder={1} />
-      <mesh geometry={plane} material={mats.halo} rotation={[0, ry(p.p), 0]} position={[p.p[0] - Math.sin(ry(p.p)) * 0.12, 0.95, p.p[2] - Math.cos(ry(p.p)) * 0.12]} scale={[1.7, 2.3, 1]} renderOrder={-1} />
+      {SHOW_HALO && <mesh geometry={plane} material={mats.halo} rotation={[0, ry(p.p), 0]} position={[p.p[0] - Math.sin(ry(p.p)) * 0.12, 0.95, p.p[2] - Math.cos(ry(p.p)) * 0.12]} scale={[1.7, 2.3, 1]} renderOrder={-1} />}
     </group>)}
-    {LAMPS.map((l, i) => <mesh key={'l' + i} geometry={plane} material={mats.lamp} position={[l[0], l[1] - 0.12, l[2] + 0.2]} rotation={[0, ry(l), 0]} scale={1.3} />)}
-    {[[-0.9, -3], [0.7, -7], [0.2, 0]].map(([x, z], i) => <mesh key={'s' + i} geometry={plane} material={mats.shaft} position={[x, 1.8, z]} rotation={[0, 0.5, 0.28]} scale={[0.9, 4, 1]} />)}
+    {SHOW_GROCERY_FX && LAMPS.map((l, i) => <mesh key={'l' + i} geometry={plane} material={mats.lamp} position={[l[0], l[1] - 0.12, l[2] + 0.2]} rotation={[0, ry(l), 0]} scale={1.3} />)}
+    {SHOW_GROCERY_FX && [[-0.9, -3], [0.7, -7], [0.2, 0]].map(([x, z], i) => <mesh key={'s' + i} geometry={plane} material={mats.shaft} position={[x, 1.8, z]} rotation={[0, 0.5, 0.28]} scale={[0.9, 4, 1]} />)}
   </>);
 };
 
@@ -198,7 +202,7 @@ export const Video: React.FC = () => {
 /** ThreeCanvas only advances on a frame change; redraw when the set data swaps on the same frame (async assets, e.g. Poly Haven, loaded mid-frame) */
 const Redraw: React.FC<{dep: unknown; f: number}> = ({dep, f}) => { const {advance} = useThree(), lf = React.useRef(f); useEffect(() => { if (lf.current !== f) { lf.current = f; return; } advance(performance.now()); }, [dep, advance]); return null; };
 const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = ({f, rt, width, height}) => {
-  const d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, k = moodAt(f), fl = flashAt(rt), vel = velocities(f, st);
+  const d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, k = moodAt(f), fl = flashAt(rt), tr = transitionAt(rt), vel = velocities(f, st);
   const tod = todAt(f), FG = LOOK_FOG[tod];   // LOOK
   setCharTint(new THREE.Color(LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k));
   { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; setFaceLight(tod, k, sunOffset(LOOK_LIGHT[tod].sunOff, sw)); }   // engine v2
@@ -210,23 +214,39 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       {!muted && voice && AUDIO.voice && <Audio src={staticFile(AUDIO.voice)} />}
       {!muted && AUDIO.bed && <Audio src={staticFile(AUDIO.bed)} />}
-      <div style={{position: 'absolute', inset: 0, filter: cc.blur > 0.5 ? `blur(${cc.blur}px)` : undefined, transform: cc.blur > 0.5 ? `scale(${1 + cc.blur * 0.004})` : undefined}}>
+      <div style={{position: 'absolute', inset: 0, filter: cc.blur > 0.5 ? `blur(${cc.blur}px)` : undefined, transform: cc.blur > 0.5 ? `scale(${1 + cc.blur * 0.008}, ${1 + cc.blur * 0.003})` : undefined}}>
       <ThreeCanvas width={width} height={height} shadows="percentage" gl={{antialias: false}} camera={{fov: 38, near: 0.05, far: 450}}>
         <color attach="background" args={[bg]} />
-        {!X('nofog') && <fog attach="fog" args={[fogC, FG.near, FG.far]} />}
+        {STORY_FOG && !X('nofog') && <fog attach="fog" args={[fogC, FG.near, FG.far]} />}
         <Rig c={cc} />
         <Lights f={f} extra={st.extra} at={cc.anchor} />
         <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
-        {st.people.map((p, i) => (!p.bg || Math.abs(p.p[0] - cam.x) < 32) && <Character key={i} c={p} f={f} cam={cam} vel={vel[i]} />)}
+        {st.people.map((p, i) => (!p.bg || Math.abs(p.p[0] - cam.x) < 32) && <Character key={p.id ?? i} c={p} f={f} cam={cam} vel={vel[i]} />)}
         <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
         <FX f={f} people={st.people} carts={st.carts} cam={cam} />
         <Post k={k} focus={cc.focus} cInf={cc.cInf} tod={tod} anchor={cc.anchor} />
         <Redraw dep={d} f={f} />
       </ThreeCanvas>
       </div>
+      {tr.alpha > 0.005 && <TransitionVeil tr={tr} />}
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
       {!X('nocap') && <Caption f={f} width={width} height={height} />}
     </AbsoluteFill>
   );
 };
 
+const TransitionVeil: React.FC<{tr: TransitionState}> = ({tr}) => {
+  if (tr.wipe === 'iris') {
+    const rad = Math.max(0, 1 - tr.alpha) * 110;
+    return <AbsoluteFill style={{background: `radial-gradient(circle at 50% 48%, rgba(0,0,0,0) ${rad}%, ${tr.col} ${rad + 14}%)`, pointerEvents: 'none'}} />;
+  }
+  if (tr.wipe === 'left' || tr.wipe === 'right' || tr.wipe === 'up' || tr.wipe === 'down') {
+    const pct = tr.alpha * 100;
+    const style: React.CSSProperties = tr.wipe === 'left' ? {left: 0, width: `${pct}%`, top: 0, bottom: 0}
+      : tr.wipe === 'right' ? {right: 0, width: `${pct}%`, top: 0, bottom: 0}
+      : tr.wipe === 'up' ? {top: 0, height: `${pct}%`, left: 0, right: 0}
+      : {bottom: 0, height: `${pct}%`, left: 0, right: 0};
+    return <div style={{position: 'absolute', backgroundColor: tr.col, pointerEvents: 'none', ...style}} />;
+  }
+  return <AbsoluteFill style={{backgroundColor: tr.col, opacity: tr.alpha, pointerEvents: 'none'}} />;
+};

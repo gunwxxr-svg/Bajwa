@@ -19,7 +19,7 @@ export const V5 = V4 || X('v5');
 
 /** time of day / light setup per story beat (todAt): day street, golden-hour street (later beats), practical-lit workshop interior */
 /** indoor (ENGINE v1.1): daylight interior (the grocery) - day rig, calmer colour so teal/blue tiles and shelves do not clip */
-export type Tod = 'day' | 'golden' | 'workshop' | 'indoor';
+export type Tod = 'day' | 'golden' | 'workshop' | 'indoor' | 'night' | 'sunset' | 'storm' | 'desert' | 'cave';
 
 /** soft 5-step toon ramp (linear filtered): deep, slightly cool core shadow -> clean white. Replaces v3 `ramp` (0.47/0.75/1.0 nearest). */
 export const LOOK_RAMP = (() => {
@@ -85,6 +85,11 @@ export const LOOK_LIGHT = {
   golden: V5 ? GOLDEN_V4 : GOLDEN_C2,
   indoor: V4 ? DAY_V4 : V5 ? DAY_PREM : DAY_C2,
   workshop: V4 ? DAY_V4 : V5 ? DAY_PREM : DAY_C2,   // interior scaling + practical lamp: LOOK_PREM.interior (Cart.tsx Lights)
+  night:   {sun: '#8ea8f0', sunI: 2.2, sunOff: [-8, 10, 6] as [number, number, number], skyFill: '#2b3968', groundFill: '#181c30', hemiI: 0.72, amb: '#2c3658', ambI: 0.22, rim: '#7ca2ff', rimI: 1.15, bounce: '#3d4c78', bounceI: 0.16, shadowRadius: XV('shr', 10)},
+  sunset:  {sun: '#ff7a48', sunI: 5.4, sunOff: [14, 3.2, -5] as [number, number, number], skyFill: '#9a6aa0', groundFill: '#a85a48', hemiI: 1.1, amb: '#8f5f88', ambI: 0.19, rim: '#ffb07a', rimI: 1.35, bounce: '#ff8a58', bounceI: 0.34, shadowRadius: XV('shr', 12)},
+  storm:   {sun: '#b8c8dc', sunI: 2.6, sunOff: [-6, 11, 8] as [number, number, number], skyFill: '#556578', groundFill: '#3b4248', hemiI: 1.0, amb: '#4d5866', ambI: 0.26, rim: '#a8c2e0', rimI: 1.0, bounce: '#4b5560', bounceI: 0.14, shadowRadius: XV('shr', 16)},
+  desert:  {sun: '#fff0c4', sunI: 6.2, sunOff: [9, 9.5, 6] as [number, number, number], skyFill: '#90c2f0', groundFill: '#d8a66e', hemiI: 1.48, amb: '#d8c298', ambI: 0.22, rim: '#ffe0a8', rimI: 0.85, bounce: '#e8b674', bounceI: 0.42, shadowRadius: XV('shr', 10)},
+  cave:    {sun: '#ffbe70', sunI: 2.8, sunOff: [4, 6, 7] as [number, number, number], skyFill: '#3e3a4e', groundFill: '#4a382c', hemiI: 0.65, amb: '#3b3342', ambI: 0.28, rim: '#ff9e56', rimI: 0.9, bounce: '#7a5234', bounceI: 0.25, shadowRadius: XV('shr', 10)},
 };
 
 /** atmospheric perspective: pale blue haze (day) / peach-lavender haze (golden). fog is linear near..far (m).
@@ -203,6 +208,52 @@ LOOK_HALO.indoor = LOOK_HALO.day;
 LOOK_BG.indoor = LOOK_BG.day;
 LOOK_GRADE.indoor = {...LOOK_GRADE.day, sat: [XV('isat0', 1.0), XV('isat1', 1.12), XV('isat2', 0.88)]};
 if (LOOK_COLOUR) LOOK_COLOUR.indoor = {vib: [XV('ivib', 0.0), 0.08, 0.3, 0.5], hue: [XV('icool', 0.0), 0.0, 0.0, -0.45], hue2: [0.0, 0.85]};
+
+// ---- ENGINE v2 extended times of day (night, sunset, storm, desert, cave) ----
+(LOOK_FOG as any).night  = {color: '#182240', near: 18, far: 130};
+(LOOK_FOG as any).sunset = {color: '#dc8a74', near: 26, far: 165};
+(LOOK_FOG as any).storm  = {color: '#5a6878', near: 14, far: 95};
+(LOOK_FOG as any).desert = {color: '#ecd4a8', near: 30, far: 185};
+(LOOK_FOG as any).cave   = {color: '#221c24', near: 10, far: 52};
+
+LOOK_SKY.night = {stops: [[0, '#070b1a'], [0.45, '#121c38'], [0.8, '#233258'], [1, '#2b3a60']], cap: '#070b1a', skyline: ['rgba(18,26,48,0.85)', 'rgba(12,18,34,0.92)'], cloud: 'rgba(120,140,185,0.28)', cloudShade: 'rgba(14,20,40,0.45)'};
+LOOK_SKY.sunset = {stops: [[0, '#2a2468'], [0.32, '#7d3a78'], [0.6, '#d95c68'], [0.82, '#ff9854'], [1, '#ffd080']], cap: '#2a2468', skyline: ['rgba(110,48,88,0.72)', 'rgba(72,30,68,0.85)'], cloud: 'rgba(255,190,140,0.92)', cloudShade: 'rgba(120,56,92,0.55)', glow: [0.84, 'rgba(255,214,130,0.9)']};
+LOOK_SKY.storm = {stops: [[0, '#1f2630'], [0.45, '#3b4858'], [0.78, '#627282'], [1, '#7c8a96']], cap: '#1f2630', skyline: ['rgba(48,58,70,0.75)', 'rgba(32,40,52,0.85)'], cloud: 'rgba(92,106,122,0.88)', cloudShade: 'rgba(32,40,52,0.6)'};
+LOOK_SKY.desert = {stops: [[0, '#1b6fc4'], [0.45, '#5ca8e8'], [0.78, '#c8e0f0'], [0.92, '#f2dfb8'], [1, '#e8c88c']], cap: '#1b6fc4', skyline: ['rgba(196,162,122,0.68)', 'rgba(168,128,90,0.78)'], cloud: 'rgba(255,248,236,0.92)', cloudShade: 'rgba(210,180,150,0.42)'};
+LOOK_SKY.cave = {stops: [[0, '#0f0c12'], [0.5, '#221a22'], [1, '#362a28']], cap: '#0f0c12', skyline: ['rgba(26,20,24,0.9)', 'rgba(18,14,18,0.95)'], cloud: 'rgba(60,48,46,0.2)', cloudShade: 'rgba(18,14,18,0.5)'};
+
+LOOK_CHAR_TINT.night  = '#c0cef2';
+LOOK_CHAR_TINT.sunset = '#ffdec8';
+LOOK_CHAR_TINT.storm  = '#c8d2de';
+LOOK_CHAR_TINT.desert = '#fff8ec';
+LOOK_CHAR_TINT.cave   = '#ffdcb4';
+
+LOOK_HALO.night  = {color: '#6e94ff', opacity: 0.24};
+LOOK_HALO.sunset = {color: '#ff9e68', opacity: 0.24};
+LOOK_HALO.storm  = {color: '#a8c0d8', opacity: 0.16};
+LOOK_HALO.desert = {color: '#ffe8b8', opacity: 0.14};
+LOOK_HALO.cave   = {color: '#ffb464', opacity: 0.22};
+
+LOOK_BG.night  = '#111a34';
+LOOK_BG.sunset = '#e0826c';
+LOOK_BG.storm  = '#4d5c6c';
+LOOK_BG.desert = '#ead6ae';
+LOOK_BG.cave   = '#1c1518';
+
+LOOK_GRADE.night  = {...LOOK_GRADE.day, sat: [1.05, 1.05, 0.85], vig: [0.42, 0.38]};
+LOOK_GRADE.sunset = {...LOOK_GRADE.golden, sat: [1.08, 1.18, 0.96], vig: [0.34, 0.4]};
+LOOK_GRADE.storm  = {...LOOK_GRADE.day, sat: [0.85, 0.82, 0.78], vig: [0.4, 0.42]};
+LOOK_GRADE.desert = {...LOOK_GRADE.day, sat: [1.05, 1.16, 0.92], vig: [0.24, 0.44]};
+LOOK_GRADE.cave   = {...LOOK_GRADE.workshop, sat: [1.05, 1.12, 0.9], vig: [0.48, 0.34]};
+
+if (LOOK_COLOUR) {
+  LOOK_COLOUR.night  = LOOK_COLOUR.day;
+  LOOK_COLOUR.sunset = LOOK_COLOUR.golden;
+  LOOK_COLOUR.storm  = {vib: [0.0, 0.08, 0.3, 0.5], hue: [-0.08, 0.0, 0.0, -0.4], hue2: [0.0, 0.85]};
+  LOOK_COLOUR.desert = LOOK_COLOUR.day;
+  LOOK_COLOUR.cave   = LOOK_COLOUR.workshop;
+}
+
 
 /**
  * PREMIUM layer (premium.ts + Cart.tsx Lights/Post). Measured against Ricks Clips (review_premium/PREMIUM_REPORT.md).

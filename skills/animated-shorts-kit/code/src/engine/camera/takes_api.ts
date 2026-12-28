@@ -19,6 +19,10 @@ export type Setup = {
   why?: string;
   // ---- continuous takes (v4): how the camera travels INTO this key from the previous key of the take ----
   move?: Move; lead?: number; dur?: number; bump?: number; blur?: number;
+  // ---- v2 transitions at the cut INTO this setup ----
+  dissolve?: number;                               // frames for dip/cross-fade or wipe transition (e.g. 6-12)
+  dissolveCol?: string;                            // veil color for dip fade (default '#0b0c12', or 'white'/'#fff')
+  wipe?: 'left' | 'right' | 'up' | 'down' | 'iris'; // optional stylized wipe instead of dip fade
 };
 export type Move = 'arc' | 'pullpush' | 'pan' | 'dolly' | 'whip';
 const U = (at: number, sub: string | string[], size: Size, az: number, el: number, fov: number, o: Partial<Setup> = {}): Setup =>

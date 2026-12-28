@@ -42,12 +42,36 @@ SKIP_NAMES = {
     'silent.mp4', 'render-summary.md',
 }
 SKIP_DIRS = {'node_modules', '.work', 'seg', 'stills', 'prep', 'prep-web', 'prep-audio', '__pycache__', '.git', 'dist', 'out'}
-VALID_WHO = {
+_DEFAULT_WHO = {
     'goldman', 'woman', 'man', 'grandma', 'youngman', 'youngwoman',
     'shopper', 'shopper2', 'kid', 'magee', 'preacher', 'rancher',
     'cop', 'teen', 'judge', 'gamer', 'boss', 'george', 'georgepj',
     'george47', 'prof', 'anne',
 }
+
+
+def _load_valid_who() -> set[str]:
+    cp = TOOLS_DIR.parent / 'src' / 'engine' / 'chars' / 'charparts.ts'
+    if cp.is_file():
+        m = re.search(r'export\s+type\s+Who\s*=([^;]+);', cp.read_text(encoding='utf-8'))
+        if m:
+            found = set(re.findall(r"'([a-zA-Z0-9_-]+)'", m.group(1)))
+            if found:
+                return found
+    return set(_DEFAULT_WHO)
+
+
+def _load_valid_items() -> set[str]:
+    pv = TOOLS_DIR.parent / 'src' / 'engine' / 'chars' / 'parts_v2.ts'
+    if pv.is_file():
+        m = re.search(r'export\s+type\s+ItemKind\s*=([^;]+);', pv.read_text(encoding='utf-8'))
+        if m:
+            return set(re.findall(r"'([a-zA-Z0-9_-]+)'", m.group(1)))
+    return set()
+
+
+VALID_WHO = _load_valid_who()
+VALID_ITEMS = _load_valid_items()
 
 
 def load_studio_settings() -> dict:
@@ -133,11 +157,29 @@ def check_reel_folder(folder: Path) -> list[str]:
         for tok in re.findall(r'[\w\u0900-\u097f]+', raw_txt.lower()):
             script_words.add(tok)
 
+    is_outdoor = False
+    if (folder / 'look.ts').is_file():
+        lk_txt = (folder / 'look.ts').read_text(encoding='utf-8')
+        if re.search(r'export\s+const\s+OUTDOOR\s*=\s*true', lk_txt):
+            is_outdoor = True
+    if not is_outdoor and (folder / 'set.tsx').is_file():
+        st_txt = (folder / 'set.tsx').read_text(encoding='utf-8')
+        if any(k in st_txt for k in ('<SkyDome', '<OceanHorizon', '<TerrainPlane')):
+            is_outdoor = True
+
     if (folder / 'solids.ts').is_file():
         sol = (folder / 'solids.ts').read_text(encoding='utf-8')
         box_count = len(re.findall(r'\[\s*-?\d', sol))
-        if box_count < 4:
-            errs.append(f'solids.ts only has {box_count} bounding boxes — enclose floor, ceiling, and all 4 walls (North/South/East/West) to prevent white voids/CAMIN.')
+        if not is_outdoor and box_count < 4:
+            errs.append(f'solids.ts only has {box_count} bounding boxes — enclose floor, ceiling, and all 4 walls (North/South/East/West), OR set OUTDOOR = true with <SkyDome> for outdoor scenes.')
+
+    for opt_json in ('polyhaven.json', 'style.json'):
+        jp = folder / opt_json
+        if jp.is_file():
+            try:
+                json.loads(jp.read_text(encoding='utf-8'))
+            except Exception as exc:
+                errs.append(f'Invalid {opt_json}: {exc}')
 
     if (folder / 'takes.ts').is_file():
         tk = (folder / 'takes.ts').read_text(encoding='utf-8')
@@ -152,6 +194,11 @@ def check_reel_folder(folder: Path) -> list[str]:
             who = m.group(1)
             if who not in VALID_WHO:
                 errs.append(f"stage.ts invalid Who character literal {who!r}; valid literals start with {sorted(VALID_WHO)[:10]}...")
+        if VALID_ITEMS:
+            for m in re.finditer(r"""item\s*:\s*\{[^}]*kind\s*:\s*['"]([a-zA-Z0-9_-]+)['"]""", st):
+                ik = m.group(1)
+                if ik not in VALID_ITEMS:
+                    errs.append(f"stage.ts invalid item kind {ik!r}; valid items: {sorted(VALID_ITEMS)}")
 
     return errs
 

@@ -649,6 +649,23 @@ def _remotion_prepare_stage(
     pub_dir.mkdir(parents=True, exist_ok=True)
     data_dir.mkdir(parents=True, exist_ok=True)
 
+    # 0. Optional Poly Haven CC0 auto-loader (polyhaven.json -> assets/polyhaven & public/polyhaven)
+    ph_json = story_dir / 'polyhaven.json'
+    if ph_json.is_file():
+        ph_assets = kit_code / 'assets' / 'polyhaven'
+        ph_pub = kit_code / 'public' / 'polyhaven'
+        try:
+            run_cmd([py_bin, kit_code / 'tools' / 'polyhaven.py', '--get', '--json', ph_json, '--out', ph_assets], cwd=kit_code, env=env)
+            if ph_assets.is_dir():
+                if ph_pub.is_symlink() or ph_pub.exists():
+                    if ph_pub.is_symlink() or ph_pub.is_file():
+                        ph_pub.unlink(missing_ok=True)
+                    else:
+                        shutil.rmtree(ph_pub, ignore_errors=True)
+                ensure_symlink(ph_assets, ph_pub)
+        except Exception as exc:
+            print(f'note: polyhaven auto-load skipped ({exc})', flush=True)
+
     # 1. Generate voiceover & word timings
     script_json = story_dir / 'script.json'
     if script_json.is_file():
@@ -839,6 +856,9 @@ def _remotion_prepare(folder: Path, voice: str, aspect: str) -> tuple[Path, Path
             src = data_dir / fname
             if src.is_file():
                 shutil.copy2(src, prep_web / 'data' / fname)
+        ph_assets = kit_code / 'assets' / 'polyhaven'
+        if ph_assets.is_dir() and any(ph_assets.rglob('*')):
+            shutil.copytree(ph_assets, prep_web / 'polyhaven', dirs_exist_ok=True)
         (prep_web / 'meta.json').write_text(json.dumps({
             'story_id': story_id,
             'total_frames': total_frames,
@@ -905,6 +925,12 @@ def _remotion_render_shard(folder: Path, shard: int, shards: int, workers: int) 
             for f in prep_data.iterdir():
                 if f.is_file():
                     shutil.copy2(f, data_dir / f.name)
+        prep_ph = folder / 'prep-web' / 'polyhaven'
+        if prep_ph.is_dir():
+            ph_pub = kit_code / 'public' / 'polyhaven'
+            if ph_pub.is_symlink():
+                ph_pub.unlink(missing_ok=True)
+            shutil.copytree(prep_ph, ph_pub, dirs_exist_ok=True)
 
         seg_dir = folder / 'seg'
         seg_dir.mkdir(parents=True, exist_ok=True)
